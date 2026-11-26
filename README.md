@@ -1,0 +1,128 @@
+# Route Scrollytelling
+
+**Turn a map into an interactive, scroll-animated route guide.**
+
+Route Scrollytelling is a lightweight, configuration-driven framework for presenting running, walking, cycling and other routes as visual stories. As visitors scroll, a route is drawn across a map and landmarks, meeting information and other details appear along the way.
+
+Built with plain HTML, CSS and JavaScript. No framework, package manager, build step, backend or map API is required by the engine. Supply your own map and artwork, prepare aligned SVG route paths, and customize a configuration file.
+
+## Start here — no coding experience required
+
+You do not need to write a website from scratch. Copy the working starter example, change its settings and supply your own map and route artwork. You will need a vector drawing tool (or assistance) to prepare aligned SVG paths.
+
+1. Download the complete project and extract it if it is a ZIP.
+2. Install [Visual Studio Code](https://code.visualstudio.com/) and the **Live Server** extension.
+3. Open the entire `route-scrollytelling` folder in VS Code (File → Open Folder).
+4. Right-click `examples/generic-demo/index.html` and select **Open with Live Server**.
+5. Scroll through the demo and try NAVIGATE. Then follow the [beginner customization guide](docs/CUSTOMIZATION.md) to make your own copy.
+
+Use a local HTTP server, not a double-click on the HTML file. Browsers can block SVG fetching when a page is opened as `file://`. Serve the repository root so the shared engine is accessible.
+
+## Examples
+
+### Riverside Running Club — starter example
+
+[Open the example folder](examples/generic-demo/) · [Example notes](examples/generic-demo/README.md)
+
+A fictional community with three routes on two schematic maps. Wednesday and Sunday share an 800 × 800 riverside map; Friday uses a 1000 × 750 woodland map. The example demonstrates map-specific legends, different aspect ratios, route markers and transitions between maps. All locations, distances and meeting times are illustrative, not real running directions.
+
+### Portland Frontrunners — real-world showcase
+
+The project originated as a route guide for the Portland Frontrunners running community in Portland, Oregon. Its first implementation presents five running routes, animated paths, bridge illustrations, meeting points, post-run gathering places, a map legend and downloadable route information.
+
+The Portland implementation is the real-world showcase; Route Scrollytelling is the reusable framework behind it. The Portland example is currently retained in the local working copy pending asset redistribution review. A live showcase link will be added when its public URL is confirmed.
+
+## Features
+
+- Scroll-driven SVG route drawing that responds to forward and reverse scrolling.
+- Multiple routes sharing one map, or multiple maps with different dimensions and independent legends.
+- Sequential map transitions: outgoing map fades out, new map fades in, then its legend appears. NAVIGATE plays the transition automatically when switching maps.
+- Configurable route titles, colors, meeting details, landmarks, markers and animation timing.
+- Automatically generated route navigation and direct chapter links.
+- Configurable Resources panels for downloads, credits and external links.
+- Responsive map layout for desktop and mobile screens.
+- Keyboard navigation, screen-reader descriptions and reduced-motion support.
+- Configuration checks and fallback messages for missing route or map files.
+
+## Documentation
+
+| Guide | Read it when… |
+| --- | --- |
+| [Create your own route guide](docs/CUSTOMIZATION.md) | You are starting from scratch. Follow the steps, beginning with a single map and route. |
+| [Preparing maps and artwork](docs/ASSET-PREPARATION.md) | You need to create or align an SVG route, prepare an image, or calculate marker positions. |
+| [Configuration reference](docs/CONFIGURATION.md) | You want to look up a specific setting or fine-tune the animation. You do not need to read it all. |
+| [Local testing](docs/LOCAL-TESTING.md) | You want to verify a local copy before sharing it. |
+| [Asset credits and licensing](ASSET_CREDITS.md) | You need to check the software license, example assets or attribution. |
+
+## Project structure
+
+```text
+route-scrollytelling/
+├── core/                       Shared engine — leave unchanged
+│   ├── script.js
+│   └── style.css
+├── examples/
+│   ├── generic-demo/           Fictional starter example
+│   │   ├── index.html          Page template
+│   │   ├── data/
+│   │   │   └── site-config.js  Content and settings
+│   │   └── assets/             Maps, routes and artwork
+│   └── portland-frontrunners/  Local showcase; publication pending
+├── docs/
+├── README.md
+├── LICENSE
+├── ASSET_CREDITS.md
+└── .gitignore
+```
+
+Each example has its own page, configuration and assets. Both use the same shared CSS and JavaScript. To create a new guide, copy `generic-demo` to a new folder under `examples/`. Keep the page template and core files unchanged. Most customization happens in `data/site-config.js` and `assets/`.
+
+The four configuration groups are `site` (club-wide content), `maps` (backgrounds and legends), `assets` (reusable images) and `routes` (ordered route chapters). The engine does not calculate routes, distances or alignment; prepare those before publication.
+
+## Alternative local server (optional)
+
+If Python 3 is installed, open a terminal in the project root and run:
+
+```sh
+python3 -m http.server 8000
+```
+
+On Windows, `py -m http.server 8000` may be appropriate instead. Open `http://localhost:8000/examples/generic-demo/` in your browser. Stop the server with Ctrl+C when finished.
+
+## Hosting
+
+A completed example can be served by a static web host. Preserve the relative directory structure, including `core/`, when deploying. The example's URL is the path to its folder or `index.html`. There is no root landing page yet. GitHub Pages is one possible option; public hosting has not yet been configured for this project.
+
+## Troubleshooting
+
+| Problem | Check |
+| --- | --- |
+| Blank page after editing | Undo the last change, save and refresh. Check for missing quotes, commas or brackets. |
+| Missing styling or animation | Serve the project root and check the `../../core/` references in the example HTML. |
+| Missing map, image or route | Check exact file paths, capitalization and HTTP responses. |
+| Route misaligned with map | Match the SVG coordinate system, map dimensions and viewBox; correct the SVG itself. |
+| Route draws backwards | Correct the start node and direction in the SVG. |
+| Landmark appears at the wrong time | Check its fade basis and normalized start/end values. |
+| PDF or external link fails | Check the configured URL, file location and access permissions. |
+
+For more detail, open your browser's developer tools and look in the Console for `Route Guides` configuration errors or warnings. See [Local testing](docs/LOCAL-TESTING.md).
+
+## Security and accessibility
+
+Use only trusted configuration files and SVGs. The current engine renders HTML in some route text fields and imports SVG content into the document; it does not sanitize arbitrary user uploads. It is intended for static sites maintained by trusted authors, not for accepting untrusted public submissions.
+
+The engine includes accessibility features, but each implementation must supply meaningful text alternatives, readable styling and accessible directions where appropriate. Test with keyboard navigation, reduced motion and assistive technology. These features are not a claim of formal accessibility certification.
+
+## License and asset credits
+
+The original software (including the shared engine, original HTML template and configuration code), original software documentation and original Riverside starter artwork are licensed under the [MIT License](LICENSE), to the extent the maintainer holds the necessary rights. You may modify and reuse the complete Riverside starter example subject to the license terms.
+
+The MIT License does **not** grant rights to third-party maps, logos, trademarks, illustrations, PDFs or other example content. Example assets are outside the software license unless expressly identified as licensed for reuse. See [ASSET_CREDITS.md](ASSET_CREDITS.md) for attribution and asset-specific status.
+
+## Project status
+
+Both examples have been tested locally during development, including the generic demo's multi-map transitions. The engine is feature-frozen for the planned first release. Clean installation testing, final asset permission review and public deployment remain pending. The Portland example is not yet a public download.
+
+## Acknowledgments
+
+Designed and developed by Waqas Rasheed, originally for the Portland Frontrunners community. Thanks to the running community and its local gathering places. Detailed map, artwork and branding credits are recorded in [ASSET_CREDITS.md](ASSET_CREDITS.md).

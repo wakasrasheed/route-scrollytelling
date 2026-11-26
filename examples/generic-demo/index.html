@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="color-scheme" content="light">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Guides</title>
+    <link rel="stylesheet" href="../../core/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#explore-toggle">Skip to route navigation</a>
+    <main class="map-container">
+
+        <!-- MAP STAGE -->
+        <div class="map-stage" id="map-stage">
+            <!-- Maps and route scenes are built from data/site-config.js -->
+            <div class="map-host" id="map-host"></div>
+
+            <!-- INTRODUCTION -->
+            <div class="screen-assets">
+                <div class="intro-content">
+                    <div class="intro-scroll" id="intro-content">
+                        <img id="intro-logo" alt="" class="intro-logo" hidden>
+                        <h1 class="intro-title" id="intro-title">Route Guides</h1>
+                        <p class="scroll-prompt">
+                            <span class="desktop-prompt">Scroll to explore ↓</span>
+                            <span class="mobile-prompt">Swipe up to explore ↑</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESOURCES -->
+            <div class="resources-overlay" id="resources-overlay"
+                 role="region" aria-hidden="true" aria-labelledby="resources-heading" inert>
+                <div class="resources-panel">
+                    <h2 id="resources-heading">Resources</h2>
+                    <!-- Resource cards are built from data/site-config.js -->
+                    <div class="resources-grid" id="resources-grid"></div>
+                </div>
+            </div>
+
+            <!-- EXPLORE NAVIGATION -->
+            <nav class="explore-nav" data-position="top-right" aria-label="Explore route guides">
+                <button class="explore-toggle"
+                        id="explore-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="explore-menu">
+                    <span class="explore-toggle-label">NAVIGATE</span>
+                    <svg class="explore-toggle-chevron" viewBox="0 0 20 12" aria-hidden="true" focusable="false">
+                        <path d="M2.5 3 L10 9 L17.5 3"></path>
+                    </svg>
+                </button>
+
+                <div class="explore-menu" id="explore-menu" hidden>
+                    <a class="explore-link" href="#intro">
+                        <svg class="explore-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"></path>
+                        </svg>
+                        <span>INTRODUCTION</span>
+                    </a>
+
+                    <div class="explore-menu-group" aria-labelledby="explore-routes-heading">
+                        <h2 class="explore-menu-heading" id="explore-routes-heading">Routes</h2>
+                        <ul class="explore-route-list" id="explore-route-list"></ul>
+                    </div>
+
+                    <a class="explore-link" href="#resources">
+                        <svg class="explore-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 11v5"></path>
+                            <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                        <span id="resources-nav-label">RESOURCES</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+
+        <!-- SCROLL CHAPTERS -->
+        <div class="story-sections">
+            <section class="story-section intro-section"
+                     id="intro"
+                     data-nav-group="Home"
+                     data-nav-label="Introduction / Home"
+                     aria-labelledby="intro-title">
+                <p class="sr-only" id="intro-summary">Explore the routes. Use the NAVIGATE menu to jump directly to a route.</p>
+            </section>
+
+            <section class="story-section resources-scroll-section"
+                     id="resources"
+                     data-nav-group="More"
+                     data-nav-label="Resources"
+                     aria-label="Resources"></section>
+
+        </div>
+    </main>
+
+    <script src="data/site-config.js"></script>
+    <script src="../../core/script.js"></script>
+</body>
+</html>

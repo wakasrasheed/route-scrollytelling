@@ -1,0 +1,962 @@
+/* ==========================================
+   01. CONFIGURATION & RESET
+========================================== */
+
+:root {
+    --color-scheme: light;
+
+    /* Map dimensions are set on each canvas from its configuration. */
+
+    --intro-scroll-length: 400vh;
+    --route-scroll-length: 800vh;
+    --resources-scroll-length: 180vh;
+
+    --font-ui: Arial, Helvetica, sans-serif;
+    --font-display: Baskerville, "Libre Baskerville", Georgia, serif;
+
+    --resources-max-width: 42.5rem;
+    --resources-inset: clamp(0.75rem, 2.5vmin, 1.5rem);
+
+    --explore-offset-x: clamp(0.75rem, 2.5vw, 1.5rem);
+    --explore-offset-y: clamp(0.75rem, 2.5vh, 1.5rem);
+    --explore-menu-width: 20.5rem;
+    --explore-menu-gap: 0.625rem;
+    --explore-menu-background: rgba(255, 252, 244, 0.97);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==========================================
+   02. SCROLLYTELLING LAYOUT
+========================================== */
+
+.map-container {
+    position: relative;
+}
+
+.map-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overflow: clip; /* Prevent focus from scrolling the sticky stage itself. */
+    isolation: isolate;
+    container-type: inline-size;
+}
+
+.map-host {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Each map has its own aspect ratio and local coordinate system. */
+.map-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(100%, calc(100dvh * var(--map-base-width) / var(--map-base-height)));
+    aspect-ratio: var(--map-base-width) / var(--map-base-height);
+    container-type: inline-size;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.map-background {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    animation: mapFadeIn 2s ease forwards;
+}
+
+@keyframes mapFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Fallback when a background map cannot load */
+.map-load-error {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 2rem;
+    background: rgba(255, 250, 237, 0.96);
+
+    color: #8b2929;
+    font: 600 1rem/1.5 Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+.story-sections {
+    position: relative;
+    margin-top: -100vh;
+    margin-top: -100dvh;
+    pointer-events: none;
+}
+
+.story-section {
+    position: relative;
+    height: var(--intro-scroll-length);
+}
+
+.route-section {
+    height: var(--route-scroll-length);
+}
+
+.resources-scroll-section {
+    height: var(--resources-scroll-length);
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   03. INTRODUCTION
+========================================== */
+
+.screen-assets {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.intro-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: min(90%, 37.5rem);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    animation: introFadeIn 1.5s ease 2s forwards;
+}
+
+@keyframes introFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.intro-scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.intro-logo {
+    display: block;
+    width: min(15.625rem, 70%);
+    height: auto;
+}
+
+.intro-logo[hidden] {
+    display: none;
+}
+
+.intro-title {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: clamp(1.375rem, 4cqw, 2.5rem);
+    font-weight: 700;
+    color: #222;
+    text-align: center;
+}
+
+.intro-title::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: 112%;
+    height: 135%;
+    transform: translate(-50%, -50%) rotate(-3deg);
+    border-radius: 58% 42% 53% 47% / 43% 57% 45% 55%;
+    background: rgba(233, 213, 176, 0.88);
+    pointer-events: none;
+}
+
+.scroll-prompt {
+    margin: 0.5rem 0 0;
+    padding: 0.75rem 1.375rem;
+    border-radius: 1.875rem;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.09375rem;
+    color: #222;
+    text-align: center;
+}
+
+.desktop-prompt {
+    display: inline;
+}
+
+.mobile-prompt {
+    display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .desktop-prompt {
+        display: none;
+    }
+
+    .mobile-prompt {
+        display: inline;
+    }
+}
+
+
+/* ==========================================
+   04. SHARED MAP LAYERS
+========================================== */
+
+.route-scene,
+.route-layer,
+.meeting-info-layer,
+.route-title-layer,
+.legend-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.route-scene {
+    opacity: 0;
+}
+
+.route-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+}
+/* Message displayed when a route SVG cannot load */
+.route-svg-error {
+    position: absolute;
+    top: 4%;
+    left: 50%;
+    z-index: 10;
+
+    transform: translateX(-50%);
+    width: min(85%, 22rem);
+    padding: 0.65rem 0.85rem;
+
+    border: 1px solid #c76b58;
+    border-radius: 0.5rem;
+    background: rgba(255, 250, 237, 0.96);
+
+    color: #8b2929;
+    font: 600 0.85rem/1.4 Arial, Helvetica, sans-serif;
+    text-align: center;
+
+    pointer-events: none;
+}
+.legend-layer {
+    z-index: 5;
+    opacity: 0;
+}
+
+.legend-image {
+    position: absolute;
+    top: var(--legend-top, 68.2%);
+    left: var(--legend-left, 62.5%);
+    width: var(--legend-width, 37.5%);
+    height: auto;
+    max-width: none;
+}
+
+
+/* ==========================================
+   HTML LEGEND — PNG ICONS + TEXT
+========================================== */
+
+.legend-panel {
+    --legend-unit: min(1px, calc(100cqw / var(--map-design-width)));
+
+    position: absolute;
+    top: var(--legend-top, 68.2%);
+    left: var(--legend-left, 62.5%);
+    width: var(--legend-width, 37.5%);
+
+    display: flex;
+    flex-direction: column;
+gap: calc(2 * var(--legend-unit));
+padding: calc(4 * var(--legend-unit));
+
+    background: rgba(255, 250, 237, 0.6);
+    border: 1px solid rgba(204, 143, 49, 0.92);
+    border-radius: calc(5 * var(--legend-unit));
+
+    box-shadow: 0 1px 4px rgba(62, 52, 37, 0.16);
+}
+.legend-heading {
+    font-family: Baskerville, "Libre Baskerville", Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: center;
+    color: #26352e;
+    margin-bottom: 2px;
+}
+/* Individual legend rows */
+
+.legend-entry {
+    display: flex;
+    align-items: center;
+    gap: calc(3 * var(--legend-unit));
+    min-width: 0;
+}
+
+/* Reusable PNG markers */
+
+.legend-entry-icon {
+    display: block;
+    flex: 0 0 calc(22 * var(--legend-unit));
+
+    width: calc(22 * var(--legend-unit));
+    height: calc(22 * var(--legend-unit));
+
+    object-fit: contain;
+}
+
+/* Legend text */
+
+.legend-entry-label {
+    min-width: 0;
+
+    font-family: Baskerville, "Libre Baskerville", Georgia, serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.1;
+
+    color: #26352e;
+}
+
+
+
+
+.meeting-info-layer,
+.route-title-layer {
+    z-index: 4;
+    opacity: 0;
+}
+
+.landmark-layer {
+    position: absolute;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.landmark-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* ==========================================
+   05. ROUTE ELEMENTS
+   Positions and appearance timing live in data/site-config.js.
+========================================== */
+
+.landmark-layer { opacity: 0; }
+
+
+/* ==========================================
+   06. SHARED ROUTE TITLES & SVG ICONS
+========================================== */
+
+.route-title-content,
+.meeting-text-content {
+    --map-unit: min(1px, calc(100cqw / var(--map-design-width)));
+}
+
+.route-title-content {
+    position: absolute;
+    top: var(--title-top, 19.9%);
+    right: var(--title-right, calc(10 * var(--map-unit)));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: var(--title-justify, flex-start);
+    width: var(--title-width, auto);
+    height: var(--title-height, auto);
+    color: var(--title-color, #ff2600);
+    text-align: right;
+}
+
+.route-title-heading {
+    font-family: var(--font-display);
+    font-size: clamp(0.75rem, calc(20 * var(--map-unit)), 1.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    text-shadow:
+        0 0 4px rgba(var(--title-glow-rgb, 255, 38, 0), 0.45),
+        0 0 10px rgba(var(--title-glow-rgb, 255, 38, 0), 0.30),
+        0 0 18px rgba(var(--title-glow-rgb, 255, 38, 0), 0.15);
+}
+
+.route-title-distance {
+    margin-top: calc(3 * var(--map-unit));
+    font-family: var(--font-ui);
+    font-size: clamp(0.625rem, calc(14 * var(--map-unit)), 1rem);
+    font-weight: 400;
+    line-height: 1.1;
+    text-shadow:
+        0 0 4px rgba(var(--title-glow-rgb, 255, 38, 0), 0.45),
+        0 0 10px rgba(var(--title-glow-rgb, 255, 38, 0), 0.30),
+        0 0 18px rgba(var(--title-glow-rgb, 255, 38, 0), 0.15);
+}
+
+.route-title-content .route-title-icon {
+    position: relative;
+    flex-shrink: 0;
+    align-self: flex-end;
+    width: calc(var(--icon-width, 90) * var(--map-unit));
+    height: calc(var(--icon-height, 180) * var(--map-unit));
+    margin-right: calc(var(--icon-margin-right, 35) * var(--map-unit));
+    margin-bottom: calc(var(--icon-margin-bottom, 10) * var(--map-unit));
+    overflow: hidden;
+    pointer-events: none;
+    filter:
+        drop-shadow(0 0 calc(4 * var(--map-unit)) var(--icon-glow-near, var(--title-color, #ff2600)))
+        drop-shadow(0 0 calc(10 * var(--map-unit)) var(--icon-glow-far, var(--title-color, #ff2600)));
+}
+
+.route-title-content .route-icon-image {
+    position: absolute;
+    display: block;
+    top: calc(var(--svg-top, 0) * var(--map-unit));
+    left: calc(var(--svg-left, 0) * var(--map-unit));
+    width: calc(var(--map-base-width) * var(--map-unit));
+    height: calc(var(--map-base-height) * var(--map-unit));
+    max-width: none;
+    transform: scale(var(--svg-scale, 0.13));
+    transform-origin: top left;
+    filter:
+        drop-shadow(calc(4 * var(--map-unit)) 0 0 var(--icon-color, var(--title-color, #ff2600)))
+        drop-shadow(calc(-4 * var(--map-unit)) 0 0 var(--icon-color, var(--title-color, #ff2600)))
+        drop-shadow(0 calc(4 * var(--map-unit)) 0 var(--icon-color, var(--title-color, #ff2600)))
+        drop-shadow(0 calc(-4 * var(--map-unit)) 0 var(--icon-color, var(--title-color, #ff2600)));
+}
+
+
+/* ==========================================
+   07. ROUTE TITLE CONTROLS
+   Per-route CSS variables live in data/site-config.js.
+========================================== */
+
+
+/* ==========================================
+   08. MEETING INFORMATION
+========================================== */
+
+.meeting-text-content {
+    position: absolute;
+    top: var(--meeting-top, 54.2%);
+    right: var(--meeting-right, calc(10 * var(--map-unit)));
+    left: var(--meeting-left, auto);
+    width: var(--meeting-width, auto);
+    font-family: var(--meeting-font, var(--font-ui));
+    font-size: var(--meeting-font-size, clamp(0.625rem, calc(14 * var(--map-unit)), 1rem));
+    font-weight: var(--meeting-font-weight, 400);
+    font-style: var(--meeting-font-style, normal);
+    line-height: var(--meeting-line-height, 1.08);
+    letter-spacing: var(--meeting-letter-spacing, normal);
+    white-space: var(--meeting-white-space, normal);
+    color: var(--meeting-color, #2361bf);
+    text-align: var(--meeting-align, right);
+    text-shadow:
+        0 0 4px rgba(30, 90, 255, 0.45),
+        0 0 10px rgba(30, 90, 255, 0.30),
+        0 0 18px rgba(30, 90, 255, 0.15);
+}
+
+.meeting-text-content .meeting-day {
+    font-family: var(--meeting-day-font, var(--font-display));
+    font-size: var(--meeting-day-size, clamp(0.75rem, calc(20 * var(--map-unit)), 1.375rem));
+    font-weight: var(--meeting-day-weight, 700);
+    font-style: var(--meeting-day-style, normal);
+    text-decoration: var(--meeting-day-decoration, underline);
+}
+
+.meeting-text-content .meeting-time {
+    margin-top: var(--meeting-time-margin-top, calc(3 * var(--map-unit)));
+    font-size: var(--meeting-time-size, inherit);
+    font-weight: var(--meeting-time-weight, inherit);
+    font-style: var(--meeting-time-style, italic);
+}
+
+.meeting-text-content .meeting-location {
+    margin-top: var(--meeting-location-margin-top, 0);
+    font-size: var(--meeting-location-size, inherit);
+    font-weight: var(--meeting-location-weight, inherit);
+    font-style: var(--meeting-location-style, normal);
+}
+
+
+/* ==========================================
+   09. RESOURCES OVERLAY
+========================================== */
+
+.resources-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--resources-inset);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 250ms ease, visibility 250ms ease;
+    font-family: var(--font-ui);
+}
+
+.resources-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.resources-panel {
+    width: min(100%, var(--resources-max-width));
+    max-height: calc(100dvh - 2 * var(--resources-inset));
+    overflow-y: auto;
+    padding: clamp(1.125rem, 4cqw, 1.75rem);
+    border: 1px solid rgba(100, 95, 75, 0.3);
+    border-radius: 1.25rem;
+    background: rgba(255, 252, 244, 0.94);
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.18);
+    color: #253329;
+    container-type: inline-size;
+}
+
+.resources-panel h2 {
+    margin: 0 0 1.125rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 5.4cqw, 2.125rem);
+    text-align: center;
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+}
+
+.resources-card {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #ded8cb;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.88);
+}
+
+.resources-card .resources-link {
+    margin-top: 0.75rem;
+    font-weight: 600;
+}
+
+.resources-card h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 3.05cqw, 1.1875rem);
+}
+
+.resources-card p {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.resources-card p:last-child {
+    margin-bottom: 0;
+}
+
+.resources-note {
+    color: #647469;
+    font-style: italic;
+}
+
+.resources-card a {
+    color: #205f9e;
+    overflow-wrap: anywhere;
+}
+
+.resources-card a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Keep the navigation button clear of the Resources panel on small screens. */
+@media (max-width: 48rem), (max-height: 42rem) {
+    .resources-overlay {
+        --resources-nav-clearance: calc(max(var(--explore-offset-y), env(safe-area-inset-top, 0px)) + 3.5rem);
+        padding-top: var(--resources-nav-clearance);
+    }
+
+    .resources-panel {
+        max-height: calc(100dvh - var(--resources-nav-clearance) - var(--resources-inset));
+    }
+
+    .map-stage:has(.explore-nav[data-position="bottom-left"], .explore-nav[data-position="bottom-right"]) .resources-overlay {
+        --resources-nav-clearance: calc(max(var(--explore-offset-y), env(safe-area-inset-bottom, 0px)) + 3.5rem);
+        padding-top: var(--resources-inset);
+        padding-bottom: var(--resources-nav-clearance);
+    }
+}
+
+
+/* ==========================================
+   10. EXPLORE NAVIGATION
+========================================== */
+
+.explore-nav {
+    --explore-safe-x: max(
+        var(--explore-offset-x),
+        env(safe-area-inset-left, 0px),
+        env(safe-area-inset-right, 0px)
+    );
+    --explore-safe-top: max(var(--explore-offset-y), env(safe-area-inset-top, 0px));
+    --explore-safe-bottom: max(var(--explore-offset-y), env(safe-area-inset-bottom, 0px));
+
+    position: absolute;
+    top: var(--explore-safe-top);
+    right: var(--explore-safe-x);
+    z-index: 30;
+    font-family: var(--font-ui);
+    pointer-events: auto;
+}
+
+.explore-nav[data-position="top-left"] {
+    right: auto;
+    left: var(--explore-safe-x);
+}
+
+.explore-nav[data-position="bottom-right"] {
+    top: auto;
+    bottom: var(--explore-safe-bottom);
+}
+
+.explore-nav[data-position="bottom-left"] {
+    top: auto;
+    right: auto;
+    bottom: var(--explore-safe-bottom);
+    left: var(--explore-safe-x);
+}
+
+.explore-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.9375rem;
+    border: 1px solid rgba(85, 78, 60, 0.26);
+    border-radius: 0.875rem;
+    background: var(--explore-menu-background);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    color: #253329;
+    font: 700 0.875rem/1.2 var(--font-ui);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.explore-toggle:hover,
+.explore-toggle[aria-expanded="true"] {
+    background: #fffaf0;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+}
+
+.explore-toggle-chevron {
+    display: block;
+    flex: 0 0 1.125rem;
+    width: 1.125rem;
+    height: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 160ms ease;
+}
+
+.explore-toggle[aria-expanded="true"] .explore-toggle-chevron {
+    transform: rotate(180deg);
+}
+
+.explore-menu {
+    position: absolute;
+    top: calc(100% + var(--explore-menu-gap));
+    right: 0;
+    width: min(var(--explore-menu-width), calc(100vw - 2 * var(--explore-safe-x)));
+    max-height: min(72vh, calc(100vh - 6rem));
+    max-height: min(72dvh, calc(100dvh - 6rem));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.625rem;
+    border: 1px solid rgba(85, 78, 60, 0.24);
+    border-radius: 1rem;
+    background: var(--explore-menu-background);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    color: #253329;
+    -webkit-overflow-scrolling: touch;
+    animation: exploreMenuReveal 160ms ease-out both;
+}
+
+.explore-menu[hidden] {
+    display: none;
+}
+
+.explore-nav[data-position="top-left"] .explore-menu,
+.explore-nav[data-position="bottom-left"] .explore-menu {
+    right: auto;
+    left: 0;
+}
+
+.explore-nav[data-position="bottom-left"] .explore-menu,
+.explore-nav[data-position="bottom-right"] .explore-menu {
+    top: auto;
+    bottom: calc(100% + var(--explore-menu-gap));
+}
+
+@keyframes exploreMenuReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-0.25rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.explore-link,
+.explore-route-link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.5rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    color: #253329;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color 140ms ease;
+}
+
+.explore-link-icon {
+    display: block;
+    flex: 0 0 1.125rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.85;
+}
+
+.explore-link:hover,
+.explore-route-link:hover {
+    background: rgba(115, 103, 71, 0.1);
+}
+
+.explore-link.is-active,
+.explore-route-link.is-active,
+.explore-link[aria-current="location"],
+.explore-route-link[aria-current="location"] {
+    background: rgba(72, 112, 79, 0.13);
+    font-weight: 700;
+}
+
+.explore-toggle:focus-visible,
+.explore-link:focus-visible,
+.explore-route-link:focus-visible {
+    outline: 2px solid #205f9e;
+    outline-offset: 2px;
+}
+
+.explore-menu-group {
+    margin: 0.375rem 0;
+    padding: 0.625rem 0;
+    border-top: 1px solid #ded8cb;
+    border-bottom: 1px solid #ded8cb;
+}
+
+.explore-menu-heading {
+    margin: 0 0 0.375rem;
+    padding: 0 0.75rem;
+    color: #647469;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+}
+
+.explore-route-list {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.explore-route-list li {
+    min-width: 0;
+}
+
+.explore-route-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 1.125rem;
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.explore-route-dot::before {
+    content: "";
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 50%;
+    background: var(--route-accent, #60766b);
+}
+
+.explore-route-name {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.explore-route-day {
+    flex: 0 0 auto;
+    color: #647469;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   11. ACCESSIBILITY & SMALL SCREENS
+========================================== */
+
+@media (max-width: 580px) {
+    .resources-panel {
+        padding: 1rem;
+    }
+
+    .resources-card {
+        padding: 0.875rem;
+    }
+
+    .explore-menu {
+        padding: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-background,
+    .intro-content {
+        animation: none;
+        opacity: 1;
+    }
+
+    .resources-overlay,
+    .explore-toggle,
+    .explore-toggle-chevron,
+    .explore-link,
+    .explore-route-link {
+        transition: none;
+    }
+
+    .explore-menu {
+        animation: none;
+    }
+}
+
+
+/* Screen-reader text: remains in the document's reading order without
+   changing the map layout or scrollytelling scroll distances. */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Only appears when reached by keyboard. */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: #fffaf0;
+    color: #253329;
+    font: 700 0.875rem/1.3 var(--font-ui);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+    transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid #205f9e;
+    outline-offset: 2px;
+}

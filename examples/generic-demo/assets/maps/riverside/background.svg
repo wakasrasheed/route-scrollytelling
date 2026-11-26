@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+
+<title>Fictional Riverside neighborhood map</title>
+<rect width="800" height="800" fill="#f8f6ee"/>
+<rect x="12" y="12" width="776" height="776" rx="20" fill="#f4f2e8" stroke="#d8d9c9" stroke-width="2"/>
+<path d="M 25 165 Q 85 142 151 159 L 157 523 Q 102 573 30 540 Z" fill="#dce9d2"/>
+<path d="M 390 120 Q 465 117 542 156 L 542 490 Q 485 510 400 480 Z" fill="#e3ecd8"/>
+<path d="M 26 596 Q 107 575 157 610 L 157 760 H 26 Z" fill="#e3ecd8"/>
+<path d="M 235 25 C 268 115 310 158 288 256 S 254 384 291 477 S 328 623 283 775 L 390 775 C 432 635 396 544 370 466 S 337 355 377 255 S 371 102 344 25 Z" fill="#b7dce6" stroke="#9fcbd7" stroke-width="2"/>
+<path d="M 290 37 C 322 122 345 176 324 251 S 297 384 330 476 S 370 620 334 759" fill="none" stroke="#d4ebef" stroke-width="2" stroke-dasharray="10 12"/>
+<!-- Local streets and small blocks; route trails are drawn separately below. -->
+<g fill="none" stroke="#dedcd1" stroke-width="5" stroke-linecap="round">
+<path d="M 30 75 H 228 M 40 145 H 246 M 40 320 H 255 M 40 480 H 255 M 40 610 H 270 M 40 735 H 265"/>
+<path d="M 405 75 H 550 M 398 160 H 550 M 405 310 H 550 M 403 475 H 550 M 420 610 H 550 M 410 735 H 550"/>
+<path d="M 55 75 V 735 M 225 75 V 735 M 550 75 V 735"/>
+</g>
+<g fill="#e7e2d6" stroke="#d9d3c6" stroke-width="1">
+<rect x="116" y="78" width="35" height="20" rx="3"/><rect x="164" y="78" width="40" height="20" rx="3"/>
+<rect x="193" y="333" width="29" height="34" rx="3"/><rect x="235" y="333" width="22" height="34" rx="3"/>
+<rect x="195" y="490" width="28" height="34" rx="3"/><rect x="236" y="490" width="21" height="34" rx="3"/>
+<rect x="430" y="42" width="30" height="20" rx="3"/><rect x="470" y="42" width="32" height="20" rx="3"/>
+<rect x="410" y="625" width="30" height="27" rx="3"/><rect x="449" y="625" width="32" height="27" rx="3"/>
+</g>
+<g fill="#b9d1ad" stroke="#a5c29b" stroke-width="1.5">
+<circle cx="48" cy="200" r="11"/><circle cx="68" cy="228" r="9"/><circle cx="44" cy="263" r="12"/><circle cx="72" cy="367" r="12"/><circle cx="45" cy="392" r="9"/><circle cx="70" cy="449" r="10"/><circle cx="42" cy="511" r="12"/><circle cx="133" cy="385" r="10"/><circle cx="132" cy="414" r="12"/><circle cx="420" cy="275" r="10"/><circle cx="480" cy="365" r="12"/><circle cx="425" cy="420" r="11"/><circle cx="485" cy="455" r="9"/><circle cx="50" cy="640" r="12"/><circle cx="69" cy="720" r="10"/>
+</g>
+<!-- Four bridge decks, aligned to the same centerlines as the route strokes. -->
+<g stroke="#c2b8a5" stroke-width="22" stroke-linecap="butt">
+<path d="M 225 105 H 420 M 245 210 H 400 M 255 565 H 430 M 250 690 H 435"/>
+</g>
+<g stroke="#fffdf6" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M 180 280 L 180 235 Q 180 210 205 210 H 430 Q 455 210 455 235 V 540 Q 455 565 430 565 H 205 Q 180 565 180 540 Z"/>
+<path d="M 510 650 V 130 Q 510 105 485 105 H 125 Q 100 105 100 130 V 665 Q 100 690 125 690 H 485 Q 510 690 510 665 Z"/></g>
+<g stroke="#c8c5b7" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="3 5"><path d="M 180 280 L 180 235 Q 180 210 205 210 H 430 Q 455 210 455 235 V 540 Q 455 565 430 565 H 205 Q 180 565 180 540 Z"/>
+<path d="M 510 650 V 130 Q 510 105 485 105 H 125 Q 100 105 100 130 V 665 Q 100 690 125 690 H 485 Q 510 690 510 665 Z"/></g>
+<g font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#617768" text-anchor="middle">
+<text x="140" y="302">West</text><text x="140" y="322">Park</text>
+<text x="458" y="172">Eastbank</text><text x="458" y="191">Gardens</text>
+<text x="55" y="590">Meadow</text>
+<text x="333" y="394" fill="#477b8a" transform="rotate(82 333 394)">Riverside River</text>
+</g>
+<path d="M 565 28 V 772" stroke="#deded2" stroke-width="1.5" stroke-dasharray="4 6"/>
+<g font-family="Arial,sans-serif" fill="#68746b"><text x="32" y="42" font-size="15" font-weight="bold" letter-spacing="2">RIVERSIDE</text><text x="32" y="60" font-size="11" letter-spacing="1">FICTIONAL DEMO MAP</text><text x="32" y="770" font-size="12">Schematic · not to scale</text></g>
+<g transform="translate(535 38)" fill="#6b7c70" stroke="#6b7c70"><path d="M0 0 L-5 14 L0 11 L5 14 Z"/><text x="0" y="-4" text-anchor="middle" font-family="Arial" font-size="10" stroke="none">N</text></g>
+
+</svg>
