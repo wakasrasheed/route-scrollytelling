@@ -6,11 +6,29 @@ Route Scrollytelling is a lightweight, configuration-driven framework for presen
 
 Built with plain HTML, CSS and JavaScript. No framework, package manager, build step, backend or map API is required by the engine. Supply your own map and artwork, prepare aligned SVG route paths, and customize a configuration file.
 
+## Live Examples
+
+Explore two working implementations of Route Scrollytelling, both publicly hosted on GitHub Pages. No installation is needed to try either website.
+
+### Portland Frontrunners — real-world showcase
+
+[**Explore the live Portland Frontrunners route guide**](https://wakasrasheed.github.io/route-scrollytelling/examples/portland-frontrunners/) · [View example source on GitHub](https://github.com/wakasrasheed/route-scrollytelling/tree/main/examples/portland-frontrunners)
+
+The project originated as a route guide for the Portland Frontrunners running community in Portland, Oregon. Its first implementation presents five running routes, animated paths, bridge illustrations, meeting points, post-run gathering places, a map legend and downloadable route information.
+
+The Portland implementation is the real-world showcase; Route Scrollytelling is the reusable framework behind it. Portland-specific assets are subject to separate rights and limitations described in [ASSET_CREDITS.md](ASSET_CREDITS.md).
+
+### Riverside Running Club — starter example
+
+[**Explore the live Riverside Running Club demo**](https://wakasrasheed.github.io/route-scrollytelling/examples/generic-demo/) · [View example source on GitHub](https://github.com/wakasrasheed/route-scrollytelling/tree/main/examples/generic-demo) · [Example notes](examples/generic-demo/README.md)
+
+A fictional community with three routes on two schematic maps. Wednesday and Sunday share an 800 × 800 riverside map; Friday uses a 1000 × 750 woodland map. The example demonstrates map-specific legends, different aspect ratios, route markers and transitions between maps. All locations, distances and meeting times are illustrative, not real running directions.
+
 ## Start here — no coding experience required
 
 You do not need to write a website from scratch. Copy the working starter example, change its settings and supply your own map and route artwork. You will need a vector drawing tool (or assistance) to prepare aligned SVG paths.
 
-1. Download the complete project (on GitHub, select **Code → Download ZIP**) and extract it.
+1. Open the [GitHub repository](https://github.com/wakasrasheed/route-scrollytelling), select **Code → Download ZIP**, and extract the complete project.
 2. Install [Visual Studio Code](https://code.visualstudio.com/) (VS Code), a free code editor, and open it.
 3. In VS Code, select **Extensions** in the left sidebar (or press Cmd+Shift+X on Mac / Ctrl+Shift+X on Windows). Search for **Live Server** by **Ritwick Dey** and select **Install**. Live Server is a separate, free extension; it is not installed automatically with VS Code. [View the extension in the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer).
 4. Choose **File → Open Folder** and open the entire extracted project folder (the folder containing `core/`, `examples/` and `docs/`).
@@ -18,20 +36,6 @@ You do not need to write a website from scratch. Copy the working starter exampl
 6. Scroll through the demo and try NAVIGATE. Then follow the [beginner customization guide](docs/CUSTOMIZATION.md) to make your own copy.
 
 Use a local HTTP server, not a double-click on the HTML file. Browsers can block SVG fetching when a page is opened as `file://`. Serve the repository root so the shared engine is accessible.
-
-## Examples
-
-### Riverside Running Club — starter example
-
-[Open the example folder](examples/generic-demo/) · [Example notes](examples/generic-demo/README.md)
-
-A fictional community with three routes on two schematic maps. Wednesday and Sunday share an 800 × 800 riverside map; Friday uses a 1000 × 750 woodland map. The example demonstrates map-specific legends, different aspect ratios, route markers and transitions between maps. All locations, distances and meeting times are illustrative, not real running directions.
-
-### Portland Frontrunners — real-world showcase
-
-The project originated as a route guide for the Portland Frontrunners running community in Portland, Oregon. Its first implementation presents five running routes, animated paths, bridge illustrations, meeting points, post-run gathering places, a map legend and downloadable route information.
-
-The Portland implementation is the real-world showcase; Route Scrollytelling is the reusable framework behind it. [Open the example folder](examples/portland-frontrunners/). Portland-specific assets are subject to separate rights and limitations described in [ASSET_CREDITS.md](ASSET_CREDITS.md). A live showcase link will be added when its public URL is confirmed.
 
 ## Features
 
@@ -92,7 +96,7 @@ On Windows, `py -m http.server 8000` may be appropriate instead. Open `http://lo
 
 ## Hosting
 
-A completed example can be served by a static web host. Preserve the relative directory structure, including `core/`, when deploying. The example's URL is the path to its folder or `index.html`. There is no root landing page yet. GitHub Pages is one possible option; public hosting has not yet been configured for this project.
+A completed example can be served by a static web host. Preserve the relative directory structure, including `core/`, when deploying. The example's URL is the path to its folder or `index.html`. Both examples are publicly hosted on GitHub Pages, using the repository root on the `main` branch. The [project landing page](https://wakasrasheed.github.io/route-scrollytelling/) is generated from this README. See the Live Examples section above for direct links to both route guides.
 
 ## Troubleshooting
 
@@ -122,7 +126,7 @@ The MIT License does **not** grant rights to third-party maps, logos, trademarks
 
 ## Project status
 
-Both examples have been tested locally, including the generic demo's multi-map transitions and the maintainer's clean-installation checks. The engine is feature-frozen for the planned first release. Public deployment and live-site verification remain pending. See [ASSET_CREDITS.md](ASSET_CREDITS.md) for asset-specific rights and limitations.
+Both examples have been tested locally, including the generic demo's multi-map transitions and the maintainer's clean-installation checks. Both examples are publicly deployed on GitHub Pages and have been checked by the maintainer after deployment. See [GitHub Releases](https://github.com/wakasrasheed/route-scrollytelling/releases) for versioned releases. See [ASSET_CREDITS.md](ASSET_CREDITS.md) for asset-specific rights and limitations.
 
 ## Acknowledgments
 
