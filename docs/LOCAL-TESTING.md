@@ -4,7 +4,7 @@ This guide applies to the shared engine, the Riverside starter example and the P
 
 ## Run locally
 
-Open the entire project root in VS Code, then right-click `examples/generic-demo/index.html` and select **Open with Live Server**. If you have the Portland example locally, open `examples/portland-frontrunners/index.html` the same way. Do not use `file://` or serve only the example folder. For setup instructions see the [README](../README.md).
+Install VS Code and the separate Live Server extension using the [README setup instructions](../README.md#start-here--no-coding-experience-required). Open the entire project root in VS Code, then right-click `examples/generic-demo/index.html` and select **Open with Live Server**. If you have the Portland example locally, open `examples/portland-frontrunners/index.html` the same way. Do not use `file://` or serve only the example folder. For setup instructions see the [README](../README.md).
 
 ## Starter example checks
 
@@ -22,7 +22,7 @@ Open the entire project root in VS Code, then right-click `examples/generic-demo
 - [ ] Enable reduced motion in system settings and verify that transitions do not animate.
 - [ ] Check the developer console for unexpected errors and warnings.
 
-## Portland regression checks (local copy only)
+## Portland regression checks
 
 - [ ] Introduction and all five routes appear as before.
 - [ ] Route colors, start points, directions, landmarks, meeting details and legend are correct.
@@ -33,7 +33,7 @@ Open the entire project root in VS Code, then right-click `examples/generic-demo
 
 Prepare a separate clean copy of the intended public release containing only files approved for distribution. Do not use your existing working folder as proof of a clean installation. Confirm the generic example runs using only the files in the clean copy, with no Portland assets, no previous cached files and no untracked local dependencies. Repeat the starter checklist. Follow the customization guide from that clean copy, including its one-route configuration, and verify that a new example works without editing the core.
 
-Before publishing, review the license, asset credits, README links and all files that would be committed. The current `.gitignore` has a temporary Portland exclusion. It is not a security boundary and does not remove tracked files or history. Do not force-add Portland or publish the local preview ZIP before asset review. A separate public release can contain only the engine, documentation and cleared starter example if the showcase assets remain unresolved.
+Before publishing, review the license, asset credits, README links and all files that would be committed. Git ignore rules are not a security boundary and do not remove tracked files or history. Review asset-specific rights and limitations in [ASSET_CREDITS.md](../ASSET_CREDITS.md) before distributing any example. A separate distribution may contain only the engine, documentation and cleared starter example.
 
 ## Development verification to date
 

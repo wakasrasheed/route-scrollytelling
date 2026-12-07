@@ -8,7 +8,7 @@ The original software and original software documentation are licensed under the
 
 ## Portland Frontrunners showcase
 
-The following inventory describes the local Phase 1 showcase, not a list of assets already released on GitHub. Paths are relative to `examples/portland-frontrunners/`. The provenance entries reflect the project creator's account and earlier asset review; they are not independent legal determinations.
+The following inventory describes the Portland showcase included in the project. Paths are relative to `examples/portland-frontrunners/`. The provenance entries reflect the project creator's account and earlier asset review; they are not independent legal determinations.
 
 | Asset path | Source / acknowledgment | Redistribution status |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ The following inventory describes the local Phase 1 showcase, not a list of asse
 | `assets/routes/saturday-2-5-mile-steel/path.svg` | Same route-tracing workflow | Same status. |
 | `assets/routes/saturday-2-5-mile-tilikum/path.svg` | Same route-tracing workflow | Same status. |
 | `assets/routes/tuesday-4-mile/path.svg` | Same route-tracing workflow | Same status. |
-| `resources/portland-frontrunners-route-guide.pdf` | Portland Frontrunners route guide | Separate from the code license. Permission to redistribute the PDF and any embedded third-party material has not been established in this review. |
+| `resources/portland-frontrunners-route-guide.pdf` | Portland Frontrunners route guide | Separate from the code license. The maintainer reports Portland Frontrunners board approval of the current PDF. Rights to any embedded third-party material have not been independently established. |
 
 ### Provider and community acknowledgments
 
@@ -67,6 +67,6 @@ The fictional example contains original schematic SVG artwork prepared for this 
 - You may reuse the MIT-licensed software, original documentation and Riverside demo artwork subject to the license terms.
 - Supply your own maps and imagery or use assets whose licenses permit your intended use.
 - Do not redistribute Portland-specific assets with unresolved permissions. Where appropriate, replace or omit them, and document any limitations of the resulting example.
-- The current local preview ignores the entire Portland example in `.gitignore` as a temporary precaution. Do not remove that guard or force-add the example until the release asset inventory is finalized. Git ignore rules are not a security boundary and do not remove previously tracked files or history.
+- In your own implementation, omit or replace assets for which you do not have the necessary rights. Git ignore rules are not a security boundary and do not remove previously tracked files or history.
 
 This inventory is a working record for the initial release and should be updated as permissions and asset-specific licenses are confirmed.

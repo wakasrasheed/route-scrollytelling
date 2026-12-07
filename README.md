@@ -10,11 +10,12 @@ Built with plain HTML, CSS and JavaScript. No framework, package manager, build 
 
 You do not need to write a website from scratch. Copy the working starter example, change its settings and supply your own map and route artwork. You will need a vector drawing tool (or assistance) to prepare aligned SVG paths.
 
-1. Download the complete project and extract it if it is a ZIP.
-2. Install [Visual Studio Code](https://code.visualstudio.com/) and the **Live Server** extension.
-3. Open the entire `route-scrollytelling` folder in VS Code (File → Open Folder).
-4. Right-click `examples/generic-demo/index.html` and select **Open with Live Server**.
-5. Scroll through the demo and try NAVIGATE. Then follow the [beginner customization guide](docs/CUSTOMIZATION.md) to make your own copy.
+1. Download the complete project (on GitHub, select **Code → Download ZIP**) and extract it.
+2. Install [Visual Studio Code](https://code.visualstudio.com/) (VS Code), a free code editor, and open it.
+3. In VS Code, select **Extensions** in the left sidebar (or press Cmd+Shift+X on Mac / Ctrl+Shift+X on Windows). Search for **Live Server** by **Ritwick Dey** and select **Install**. Live Server is a separate, free extension; it is not installed automatically with VS Code. [View the extension in the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer).
+4. Choose **File → Open Folder** and open the entire extracted project folder (the folder containing `core/`, `examples/` and `docs/`).
+5. In the Explorer sidebar, find `examples/generic-demo/index.html`, right-click it and select **Open with Live Server**. Your browser should open the demo.
+6. Scroll through the demo and try NAVIGATE. Then follow the [beginner customization guide](docs/CUSTOMIZATION.md) to make your own copy.
 
 Use a local HTTP server, not a double-click on the HTML file. Browsers can block SVG fetching when a page is opened as `file://`. Serve the repository root so the shared engine is accessible.
 
@@ -30,7 +31,7 @@ A fictional community with three routes on two schematic maps. Wednesday and Sun
 
 The project originated as a route guide for the Portland Frontrunners running community in Portland, Oregon. Its first implementation presents five running routes, animated paths, bridge illustrations, meeting points, post-run gathering places, a map legend and downloadable route information.
 
-The Portland implementation is the real-world showcase; Route Scrollytelling is the reusable framework behind it. The Portland example is currently retained in the local working copy pending asset redistribution review. A live showcase link will be added when its public URL is confirmed.
+The Portland implementation is the real-world showcase; Route Scrollytelling is the reusable framework behind it. [Open the example folder](examples/portland-frontrunners/). Portland-specific assets are subject to separate rights and limitations described in [ASSET_CREDITS.md](ASSET_CREDITS.md). A live showcase link will be added when its public URL is confirmed.
 
 ## Features
 
@@ -67,7 +68,7 @@ route-scrollytelling/
 │   │   ├── data/
 │   │   │   └── site-config.js  Content and settings
 │   │   └── assets/             Maps, routes and artwork
-│   └── portland-frontrunners/  Local showcase; publication pending
+│   └── portland-frontrunners/  Real-world showcase
 ├── docs/
 ├── README.md
 ├── LICENSE
@@ -121,7 +122,7 @@ The MIT License does **not** grant rights to third-party maps, logos, trademarks
 
 ## Project status
 
-Both examples have been tested locally during development, including the generic demo's multi-map transitions. The engine is feature-frozen for the planned first release. Clean installation testing, final asset permission review and public deployment remain pending. The Portland example is not yet a public download.
+Both examples have been tested locally, including the generic demo's multi-map transitions and the maintainer's clean-installation checks. The engine is feature-frozen for the planned first release. Public deployment and live-site verification remain pending. See [ASSET_CREDITS.md](ASSET_CREDITS.md) for asset-specific rights and limitations.
 
 ## Acknowledgments
 

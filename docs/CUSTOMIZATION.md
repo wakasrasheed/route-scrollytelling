@@ -8,7 +8,7 @@ Follow the steps in order. Save and preview after each change. Do not try to cus
 
 ### 1. Get the files and a local preview
 
-Download the complete project (not just `core/` or the demo folder). If downloading a ZIP, extract it first. Install [Visual Studio Code](https://code.visualstudio.com/) (VS Code), a free text editor, and install the **Live Server** extension from its Extensions panel. You do not need Node.js, npm, a paid map API or a build step.
+Download the complete project (not just `core/` or the demo folder). If downloading a ZIP, extract it first. Install [Visual Studio Code](https://code.visualstudio.com/) (VS Code), a free code editor, then install the separate, free **Live Server** extension by Ritwick Dey. Follow the [README setup steps](../README.md#start-here--no-coding-experience-required) for instructions. You do not need Node.js, npm, a paid map API or a build step.
 
 In VS Code, choose **File → Open Folder** and select the extracted project root, the folder containing `core`, `examples` and `docs`. In the Explorer panel, find `examples/generic-demo/index.html`, right-click it and choose **Open with Live Server**. A browser should open. Wait for the introduction to appear, then scroll through Wednesday, Sunday and Friday. Open NAVIGATE and select a route on the other map.
 

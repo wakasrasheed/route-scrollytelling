@@ -4,7 +4,7 @@ A fictional three-route, two-map guide for Route Scrollytelling. No real map dat
 
 ## Run locally
 
-Open the **whole route-scrollytelling project root** in VS Code and open `examples/generic-demo/index.html` with Live Server. The example references `../../core/style.css` and `../../core/script.js`; it is not standalone. Do not open with `file://` because the engine fetches SVGs.
+Install VS Code and the separate Live Server extension using the [main README setup instructions](../../README.md#start-here--no-coding-experience-required). Open the **whole route-scrollytelling project root** in VS Code and open `examples/generic-demo/index.html` with Live Server. The example references `../../core/style.css` and `../../core/script.js`; it is not standalone. Do not open with `file://` because the engine fetches SVGs.
 
 ## What to edit
 
