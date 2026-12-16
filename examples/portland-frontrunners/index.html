@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="color-scheme" content="light">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Guides</title>
+    <link rel="stylesheet" href="../../core/style.css">
+    <style>
+    :root {
+        --route-scroll-length: 300vh;
+    }
+</style>
+</head>
+<body>
+    <a class="skip-link" href="#intro-title">Skip to route navigation</a>
+    <main class="map-container">
+
+        <!-- MAP STAGE -->
+        <div class="map-stage" id="map-stage">
+            <!-- Maps and route scenes are built from data/site-config.js -->
+            <div class="map-host" id="map-host"></div>
+
+            <nav id="explore-menu" class="landing-overlay" aria-label="Route navigation" aria-describedby="intro-summary" aria-hidden="true" inert>
+                <div class="landing-panel">
+                    <img id="intro-logo" alt="" class="intro-logo" hidden>
+                    <h1 id="intro-title" tabindex="-1">Route Guides</h1>
+                    <p id="intro-summary" class="sr-only"></p>
+                    <p class="landing-kicker">Select a route we run or walk</p>
+                    <div id="explore-route-list"></div>
+                    <div class="landing-footer" id="landing-footer">
+                        <button id="resources-open" class="landing-resources" type="button" aria-expanded="false" aria-controls="about-content" hidden>About this Guide <span class="about-caret" aria-hidden="true"></span></button>
+                        <span id="footer-separator" aria-hidden="true" hidden>·</span>
+                        <a id="guide-pdf" class="landing-resources" hidden></a>
+                    </div>
+                    <div id="about-content" aria-hidden="true" inert><div class="about-inner">
+                        <h2 id="resources-heading" class="sr-only">About this Guide</h2>
+                        <div class="resources-grid" id="resources-grid"></div></div>
+                    </div>
+                </div>
+            </nav>
+            <button id="explore-toggle" class="explorer-button explorer-home" type="button" aria-label="Explore routes" aria-expanded="false" aria-controls="explore-menu" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+            <div id="explore-status" class="playback-notice explore-notice" aria-hidden="true"><strong>Explore</strong><span>Explore routes we run or walk</span></div>
+            <div id="playback-controls" class="playback-controls" hidden>
+                <div id="playback-status" class="playback-notice" role="status" aria-live="polite"></div>
+                <button id="play-toggle" type="button" aria-label="Pause"></button>
+            </div>
+        </div>
+
+        <!-- Manual scroll space; the engine inserts the selected route section. -->
+        <div class="story-sections"></div>
+    </main>
+
+    <script src="data/site-config.js"></script>
+    <script src="../../core/script.js"></script>
+</body>
+</html>
