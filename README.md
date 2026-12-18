@@ -57,6 +57,8 @@ Use a local HTTP server, not a double-click on the HTML file. Browsers can block
 | [Preparing maps and artwork](docs/ASSET-PREPARATION.md) | You need to create or align an SVG route, prepare an image, or calculate marker positions. |
 | [Configuration reference](docs/CONFIGURATION.md) | You want to look up a specific setting or fine-tune the animation. You do not need to read it all. |
 | [Local testing](docs/LOCAL-TESTING.md) | You want to verify a local copy before sharing it. |
+| [Engine architecture](docs/ARCHITECTURE.md) | You want to understand how the shared JavaScript, CSS and route timeline work. |
+| [Contributing](CONTRIBUTING.md) | You want to propose a fix, documentation update or feature. |
 | [Asset credits and licensing](ASSET_CREDITS.md) | You need to check the software license, example assets or attribution. |
 
 ## Project structure

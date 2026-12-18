@@ -2,6 +2,7 @@
    01. CONFIGURATION & RESET
 ========================================== */
 
+/* Global defaults: manual scroll length and font stacks. Individual examples may override the scroll length in their HTML. */
 :root {
     /* Map dimensions are set on each canvas from its configuration. */
     --route-scroll-length: 800vh;
@@ -29,6 +30,7 @@ body {
     position: relative;
 }
 
+/* Sticky viewport: the map remains visible while the separate story section supplies native scroll distance. */
 .map-stage {
     position: sticky;
     top: 0;
@@ -53,6 +55,7 @@ body {
 
 /* Each map has its own aspect ratio and local coordinate system. */
 
+/* Fit the map inside the viewport while preserving its configured aspect ratio. Route layers and percentage positions are relative to this canvas. */
 .map-canvas {
     position: absolute;
     top: 50%;
@@ -88,6 +91,7 @@ body {
     text-align: center;
 }
 
+/* The negative margin overlaps the sticky stage with the scroll space. This container is not the visual map. */
 .story-sections {
     position: relative;
     margin-top: -100vh;
@@ -281,6 +285,7 @@ body {
    06. SHARED ROUTE TITLES & SVG ICONS
 ========================================== */
 
+/* Map units scale overlay typography and thumbnails relative to the configured designWidth; percentage positions remain map-relative. */
 .route-title-content,
 .meeting-text-content {
     --map-unit: min(1px, calc(100cqw / var(--map-design-width)));
@@ -335,6 +340,7 @@ body {
         drop-shadow(0 0 calc(10 * var(--map-unit)) var(--icon-glow-far, var(--title-color, #ff2600)));
 }
 
+/* The source SVG is map-sized. Scale and offset it inside the clipped title thumbnail; these settings do not move the actual route path. */
 .route-title-content .route-icon-image {
     position: absolute;
     display: block;
@@ -360,6 +366,7 @@ body {
    08. MEETING INFORMATION
 ========================================== */
 
+/* Shared meeting defaults. Route-specific custom properties take precedence on each layer. */
 .meeting-text-content {
     position: absolute;
     top: var(--meeting-top, 54.2%);
@@ -460,6 +467,7 @@ body {
     outline-offset: 2px;
 }
 
+/* The following blocks implement the landing overlay and corner controls. Later blocks intentionally refine earlier rules; preserve cascade order when editing. */
 /* Independent route explorer and playback controls. */
 
 [hidden] {
@@ -588,6 +596,7 @@ body:not(.route-active) .story-sections {
     object-fit: contain;
 }
 
+/* Footer and control refinements override selected declarations above. Keep matching HTML IDs/classes and JS state classes in sync. */
 /* Compact navigation footer and one playback control. */
 
 .landing-footer {
@@ -809,6 +818,7 @@ body:not(.route-active) .story-sections {
     }
 }
 
+/* Notification classes are toggled by script.js; they are independent of the route timeline. Desktop and touch wording is selected separately. */
 /* Meeting times and notification transitions. */
 
 .menu-label-time {
@@ -853,6 +863,7 @@ body:not(.route-active) .story-sections {
     display: block;
 }
 
+/* Temporary instructions and hover/focus hints share corner positioning. Do not give notices pointer events, or they can obstruct manual takeover. */
 /* Matching corner guidance. Labels never intercept map input. */
 .explore-notice {
     z-index: 25;

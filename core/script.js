@@ -6,12 +6,15 @@
 (() => {
     "use strict";
 
+    // 01 | Read and validate the local configuration before building any interface.
     const config = window.ROUTE_GUIDES_CONFIG;
     if (!config || !Array.isArray(config.maps) || !Array.isArray(config.routes)) {
         console.error("Route Guides: data/site-config.js is missing or invalid.");
         return;
     }
     const introMapId = config.site?.introMapId ?? config.maps[0]?.id;
+    // Reject invalid IDs, map references, positions and timing ranges. Missing image assets are
+    // warned about separately; this is not a complete schema validator.
     function validateRouteDefinitions() {
         const errors = [];
         const mapIds = new Set(config.maps.map(map => map?.id));
@@ -197,6 +200,8 @@
             }
         }
     }
+    // 02 | Shared DOM helpers and registries. Maps are keyed by ID; route records own their
+    // scene and scroll section; animations hold measured SVG paths.
     const byId = id => document.getElementById(id);
     const clamp = value => Math.max(0, Math.min(1, value));
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -210,6 +215,8 @@
         return;
     }
 
+    // Convert a fade interval into opacity 0–1. Reduced motion uses a discrete reveal at the end
+    // of the interval.
     function opacityBetween(progress, start, end) {
         if (reducedMotionQuery.matches) {
             return progress >= end ? 1 : 0;
@@ -225,6 +232,8 @@
         return (template.content.textContent || "").replace(/\s+/g, " ").trim();
     }
 
+    // Small DOM factory: optional class, parent and plain-text content. Returns the new element
+    // for further configuration.
     function create(tag, className, parent, text) {
         const el = document.createElement(tag);
         if (className) el.className = className;
@@ -235,6 +244,8 @@
 
     // Resources use plain text and ordinary links from the site configuration.
     // Missing or invalid resource entries do not interrupt the route engine.
+    // 03 | Build the About panel from resource cards. The first PDF link is promoted to the
+    // landing footer; other links remain in the panel.
     function initializeResources() {
         const grid = byId("resources-grid");
         const heading = byId("resources-heading");
@@ -302,12 +313,16 @@
         byId("landing-footer").hidden = aboutButton.hidden && pdf.hidden;
     }
 
+    // Pass only CSS custom properties (names beginning with --) from configuration to an
+    // individual layer. CSS supplies defaults for omitted properties.
     function applyCustomProperties(el, properties = {}) {
         Object.entries(properties).forEach(([key, value]) => {
             if (key.startsWith("--")) el.style.setProperty(key, String(value));
         });
     }
 
+    // 04 | Create one responsive canvas per map. Its background, legend and route scenes share
+    // the same local coordinate system.
     function createMap(map) {
         if (!map.id || mapElements.has(map.id)) {
             throw new Error(`Duplicate or invalid map id: ${map.id}`);
@@ -409,6 +424,8 @@
         mapElements.set(map.id, { canvas, legend, background });
     }
 
+    // 05 | Build a separate visual scene and accessible scroll section for each route, even when
+    // routes share a map or artwork.
     function createRoute(route) {
         const map = mapElements.get(route.mapId);
         if (!map) throw new Error(`Route ${route.id} uses unknown map: ${route.mapId}`);
@@ -459,6 +476,8 @@
         svgContainer.setAttribute("role", "img");
         svgContainer.setAttribute("aria-label", route.pathAlt || route.navLabel || route.id);
 
+        // The title thumbnail uses the route SVG unless an explicit title icon is provided. The
+        // route-specific layout controls its crop and appearance.
         let title = null;
         if (route.title) {
             title = create("div", "route-title-layer", scene);
@@ -488,6 +507,8 @@
             create("div", "route-title-distance", text).innerHTML = route.title.distanceHtml || "";
         }
 
+        // Meeting details are separate from the route title; layout and fade timing can differ
+        // for every route.
         let meeting = null;
         if (route.meeting) {
             meeting = create("div", "meeting-info-layer", scene);
@@ -499,6 +520,8 @@
             create("div", "meeting-location", content).innerHTML = route.meeting.locationHtml || "";
         }
 
+        // Each marker or landmark gets its own DOM layer, position and fade settings. Asset
+        // names reuse image files, not placement or timing.
         const elements = [];
         for (const item of (route.elements || [])) {
             const asset = config.assets[item.asset];
@@ -537,11 +560,16 @@
             elements.push({ item, layer });
         }
 
+        // Keep the configuration and generated elements together so rendering does not need to
+        // rebuild the scene on each frame.
         const record = { route, section, scene, svgContainer, title, meeting, elements };
         routeRecords.push(record);
         record.ready = loadRouteSVG(record);
     }
 
+    // 06 | Fetch trusted local SVG artwork and insert it into the scene. Measure each drawable
+    // path so its stroke can be progressively revealed. This requires an HTTP server for local
+    // testing.
     async function loadRouteSVG(record) {
         const { route, svgContainer } = record;
         try {
@@ -556,6 +584,8 @@
             svg.setAttribute("width", "100%");
             svg.setAttribute("height", "100%");
             svgContainer.replaceChildren(document.importNode(svg, true));
+            // A dash equal to the path length, offset by that same length, initially hides the
+            // stroke. Each path in a multi-path SVG is animated simultaneously.
             const paths = [];
             svgContainer.querySelectorAll("path").forEach(path => {
                 const length = path.getTotalLength();
@@ -590,6 +620,8 @@
         }
     }
 
+    // Move the dash offset from full length to zero. Geometry and drawing direction come from
+    // the SVG itself, not from the map or marker position.
     function setRouteProgress(routeId, progress) {
         for (const { element, length } of routeAnimations.get(routeId) || []) {
             element.style.strokeDashoffset = length * (1 - progress);
@@ -597,6 +629,9 @@
     }
 
     // Both playback modes feed the same normalized route timeline.
+    // Convert overall route progress into drawing progress using draw.start/end. Titles and
+    // meetings use overall progress; landmarks choose section or drawing as their fade basis.
+    // Recalculating from progress allows reverse scrolling.
     function updateRoute(record, progress) {
         const { route, scene, title, meeting, elements } = record;
         const draw = route.draw || { start: 0.42, end: 0.88 };
@@ -626,15 +661,22 @@
         scene.style.opacity = "1";
     }
 
+    // 07 | Playback state. home = menu; loading = awaiting assets/transition; auto = animation
+    // frames; manual = scroll-driven; complete = end of route. active identifies the selected
+    // record; progress stays between 0 and 1.
     const stage = byId("map-stage"), menu = byId("explore-menu"), toggle = byId("explore-toggle");
     const controls = byId("playback-controls"), play = byId("play-toggle"),
         status = byId("playback-status"), routeList = byId("explore-route-list");
     let active = null, progress = 0, mode = "home", frame = 0, hintTimer = 0, hintSwapTimer = 0, generation = 0;
+    // generation invalidates unfinished route selections. frame and lastTime track the autoplay
+    // loop; the other timers belong to interface hints, not route timing.
     let currentMap = null, lastTime = null;
     let hintActive = false, hoverTimer = 0, exploreTimer = 0;
     let playHovered = false, playFocused = false;
     const hoverQuery = matchMedia("(hover: hover) and (pointer: fine)");
     const wantsPlaybackHover = () => active && mode !== "loading" && (playHovered || playFocused);
+    // Build separate desktop and mobile instruction text; CSS chooses which gesture wording is
+    // visible.
     function fillHint(heading, instruction) {
         status.replaceChildren();
         create("strong", "", status, heading);
@@ -643,6 +685,8 @@
             create("span", "mobile-prompt", status, instruction.replace("{gesture}", "Swipe"));
         }
     }
+    // Delay action hints for pointer hover or keyboard focus. Temporary playback notifications
+    // take priority.
     function schedulePlaybackHover(delay = 300) {
         clearTimeout(hoverTimer);
         if (hintActive || !wantsPlaybackHover()) return;
@@ -666,17 +710,23 @@
             controls.classList.remove("is-highlighted");
         }
     }
+    // Briefly reveal Explore guidance after route selection. Its position and fade are
+    // controlled by CSS.
     function introduceExplore() {
         clearTimeout(exploreTimer);
         toggle.classList.add("is-introduced");
         exploreTimer = setTimeout(() => toggle.classList.remove("is-introduced"), 2150);
     }
 
+    // 08 | Timeline and playback controls. Autoplay duration is measured in seconds in
+    // configuration and converted to milliseconds here.
     const buttons = new Map();
     const DEFAULT_AUTOPLAY_DURATION = 10; // seconds; individual routes may override with autoplayDuration
     const duration = record => (Number.isFinite(record.route.autoplayDuration) && record.route.autoplayDuration > 0
         ? record.route.autoplayDuration : DEFAULT_AUTOPLAY_DURATION) * 1000;
     const scrollRange = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    // Translate normalized progress into a native scroll position. This keeps manual takeover at
+    // the same point in the story.
     function syncScroll() {
         window.scrollTo({ top: Math.round(progress * scrollRange()), behavior: "instant" });
     }
@@ -713,6 +763,8 @@
             reveal();
         }
     }
+    // Single rendering entry point for both playback modes. Reaching 1 stops the animation and
+    // switches the control to Replay.
     function render(value) {
         if (!active) return;
         progress = clamp(value);
@@ -722,6 +774,8 @@
         }
     }
     function stopFrame() { cancelAnimationFrame(frame); frame = 0; lastTime = null; }
+    // Derive the icon and accessible action label from mode. Disable the button while a route is
+    // loading.
     function updateControls() {
         const label = mode === "auto" ? "Pause" : mode === "complete" ? "Replay" : "Play";
         const paths = { Pause: '<path d="M9 5v14M15 5v14"/>', Play: '<path d="M8 5l12 7-12 7z" fill="currentColor" stroke="none"/>', Replay: '<path d="M4.2 14.8A8.5 8.5 0 1 0 5.9 6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/>' };
@@ -732,6 +786,9 @@
     }
     // Compress introductory and closing time in autoplay only. The configured
     // route timeline, including drawing-relative landmark fades, is unchanged.
+    // The points array pairs configured timeline positions with autoplay fractions. Interpolate
+    // into autoplay time, advance by elapsed time, then interpolate back; the manual timeline
+    // stays unchanged.
     function advanceAuto(delta) {
         const draw = active.route.draw || { start: .42, end: .88 };
         const a = draw.start, b = draw.end;
@@ -750,6 +807,8 @@
         };
         return interpolate(clamp(interpolate(progress, 0, 1) + delta), 1, 0);
     }
+    // Advance on animation frames. Cap elapsed time per frame to avoid a large jump after a
+    // stall; synchronize native scroll without treating it as user takeover.
     function tick(now) {
         if (mode !== "auto") return;
         if (lastTime !== null) render(advanceAuto(Math.min(now - lastTime, 100) / duration(active)));
@@ -757,6 +816,8 @@
         syncScroll();
         if (mode === "auto") frame = requestAnimationFrame(tick);
     }
+    // Resume from current progress, or reset to zero when replaying a completed route. Reduced-
+    // motion preference skips to the final state.
     function startAuto() {
         if (!active || mode === "loading") return;
         stopFrame();
@@ -766,11 +827,15 @@
         showHint("Playing automatically", "{gesture} to take over");
         frame = requestAnimationFrame(tick);
     }
+    // Cancel the frame loop and synchronize the scroll position before switching to manual mode.
+    // Do not restart the route.
     function manual() {
         if (!active || mode !== "auto") return;
         stopFrame(); syncScroll(); mode = "manual"; updateControls();
         showHint("Manual exploration", "{gesture} to explore the route");
     }
+    // 09 | Navigation and scene lifecycle. Stop playback, clear transient UI, hide all scenes
+    // and reset scroll before selecting another route or returning home.
     function clearRoute() {
         playHovered = false; playFocused = false;
         clearTimeout(exploreTimer); toggle.classList.remove("is-introduced");
@@ -780,10 +845,13 @@
         document.body.classList.remove("route-active");
         window.scrollTo({ top: 0, behavior: "instant" });
     }
+    // Keep visual visibility, keyboard interaction (inert) and accessibility state in sync.
     function setOverlay(el, visible) {
         el.classList.toggle("is-visible", visible); el.inert = !visible;
         el.setAttribute("aria-hidden", String(!visible));
     }
+    // Only the selected canvas is visible. Its legend is shown during route exploration, not on
+    // the landing menu.
     function setMap(id, legendVisible) {
         const changed = currentMap !== id;
         currentMap = id;
@@ -793,6 +861,7 @@
         }
         return changed;
     }
+    // Store the selected route in the URL fragment for direct links and browser history.
     function writeHash(id) {
         const target = `#${id}`;
         if (location.hash !== target) history.pushState(null, "", target);
@@ -812,6 +881,9 @@
         byId("resources-open").setAttribute("aria-expanded", String(open));
     }
     function showResources() { showHome(false); if (!byId("resources-open").hidden) setAbout(true); }
+    // Start a fresh selection, wait for SVG loading, background decoding and the visual
+    // transition. The generation token prevents an older asynchronous selection from overriding
+    // a newer one.
     async function selectRoute(record, push = true) {
         const token = ++generation; clearRoute(); mode = "loading"; active = record;
         setOverlay(menu, false);
@@ -827,6 +899,8 @@
         if (token !== generation) return;
         mode = "manual"; render(0); syncScroll(); startAuto(); introduceExplore();
     }
+    // Generate an Explore thumbnail from the bounds of the SVG geometry; clone it so thumbnail
+    // styling cannot alter the animated route.
     function buildMenuIcon(record) {
         const target = buttons.get(record.route.id)?.querySelector(".menu-route-icon");
         const source = record.svgContainer.querySelector("svg");
@@ -848,6 +922,8 @@
         });
         target.replaceChildren(icon);
     }
+    // Build buttons in configuration order. navLabel supplies display lines and meeting.time
+    // supplies the compact schedule; no separate day category is needed.
     function initializeNavigation() {
         const grid = create("div", "menu-route-grid", routeList);
         for (const record of routeRecords) {
@@ -881,6 +957,8 @@
             button.addEventListener("click", () => selectRoute(record));
         }
     }
+    // Resolve the URL fragment to a route, About panel or home. Unknown or malformed fragments
+    // return to home.
     function followHash() {
         let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ""; }
         const record = routeRecords.find(r => r.route.id === id);
@@ -888,6 +966,8 @@
         else if (id === "resources") showResources(false);
         else showHome(false, false);
     }
+    // 10 | Bootstrap: create maps first, then routes, then the landing menu and input listeners.
+    // SVG loading continues asynchronously.
     for (const map of config.maps) createMap(map);
     for (const route of config.routes) createRoute(route);
     const logo = byId("intro-logo"), title = byId("intro-title");
@@ -913,6 +993,8 @@
         playFocused = play.matches(":focus-visible"); schedulePlaybackHover();
     });
     play.addEventListener("blur", () => { playFocused = false; leavePlaybackHover(); });
+    // Distinguish map gestures from controls and links. Only deliberate input on the map
+    // interrupts automatic playback.
     const onMap = event => !event.composedPath().some(node => node instanceof Element && node.matches("button, a, input, #explore-menu, #playback-controls"));
     stage.addEventListener("click", event => { if (onMap(event) && mode === "auto") manual(); });
     window.addEventListener("wheel", event => { if (mode === "auto" && onMap(event) && !event.ctrlKey && event.deltaY !== 0) manual(); }, { passive: true });
@@ -923,6 +1005,8 @@
             if (mode === "auto") manual();
         }
     });
+    // In manual mode, native scroll is the source of progress. Ignore scroll events generated by
+    // autoplay; scrolling back from completion re-enters manual mode.
     window.addEventListener("scroll", () => {
         if (!active || mode === "loading") return;
         // Autoplay generates native scroll events; these are not user takeover.
@@ -930,6 +1014,8 @@
         if (mode === "complete" && window.scrollY < scrollRange() - 2) { mode = "manual"; hideHint(); updateControls(); }
         if (mode === "manual") render(window.scrollY / scrollRange());
     }, { passive: true });
+    // Keep progress aligned with scroll after resizing; handle direct links and changes to the
+    // system motion preference.
     window.addEventListener("resize", () => { if (active) syncScroll(); });
     window.addEventListener("hashchange", followHash);
     reducedMotionQuery.addEventListener?.("change", () => { if (active && reducedMotionQuery.matches) { stopFrame(); render(1); syncScroll(); } });

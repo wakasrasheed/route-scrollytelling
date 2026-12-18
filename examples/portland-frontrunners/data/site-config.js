@@ -1,11 +1,16 @@
+// Real-world showcase. For a guided starter configuration, see examples/generic-demo/data/site-config.js.
+// Shared artwork does not imply shared route placement or timing.
 /* Edit this file to customize maps, routes, images, positions, timing, and Resources. */
 window.ROUTE_GUIDES_CONFIG = {
+  // 01 | SITE: club identity, landing map and About/PDF resources.
   "site": {
     "title": "Route Guides",
     "logo": "assets/site/pfr-logo.png",
     "logoAlt": "Portland Frontrunners Logo",
     "introSummary": "Explore five Portland Frontrunners running routes. Select a route to start automatic playback, or scroll to explore manually.",
+    // Must match one maps[].id; selects the background on the landing menu.
     "introMapId": "portland-central",
+    // Optional About cards and links. A PDF link can appear separately in the footer.
     "resources": {
       "heading": "About this Guide",
       "navLabel": "About this Guide",
@@ -21,7 +26,7 @@ window.ROUTE_GUIDES_CONFIG = {
         {
           "heading": "About this Guide",
           "paragraphs": [
-            "Powered by the open-source Route Scrollytelling framework. Special thanks to Portland Frontrunners, Water Avenue Coffee and Pine Street Market for permission to use their logos. Map imagery by Google Maps, styled with Snazzy Maps."
+            "Powered by the open-source Route Scrollytelling framework. Special thanks to the Portland Frontrunners, Water Avenue Coffee and Pine Street Market for permission to use their logos. Map imagery by Google Maps, styled with Snazzy Maps."
           ],
           "link": {
             "label": "Route Scrollytelling",
@@ -32,14 +37,17 @@ window.ROUTE_GUIDES_CONFIG = {
       ]
     }
   },
+  // 02 | MAPS: define the coordinate canvas, background artwork and optional legend for each map.
   "maps": [
     {
       "id": "portland-central",
       "image": "assets/maps/portland-central/background.png",
       "width": 661,
       "height": 1156,
+      // Overlay sizing reference, not the SVG coordinate width. Start with 520 for a new map.
       "designWidth": 515,
 
+// Legend placement uses percentages of this map; items reference names from assets below.
 "legend": {
   "left": "62.5%",
   "top": "68.2%",
@@ -58,6 +66,7 @@ window.ROUTE_GUIDES_CONFIG = {
 
     }
   ],
+// 03 | ASSETS: reusable named image files. Changing a file here affects every reference to that asset.
 "assets": {
   "start-finish": {
     "image": "assets/markers/start-finish-flag.png"
@@ -87,14 +96,17 @@ window.ROUTE_GUIDES_CONFIG = {
       "image": "assets/landmarks/hawthorne.png"
     }
   },
+  // 04 | ROUTES: independent route definitions in Explore menu order. Duplicate a complete route as a starting point, then give it and its elements unique IDs.
   "routes": [
     {
+      // ROUTE 1 | saturday-4-mile — independent map, text, path, positions and timing.
       "id": "saturday-4-mile",
       "mapId": "portland-central",
       "navLabel": "SAT\n4 miles\nSteel–Tilikum Loop",
       "color": "#ff2600",
       "path": "assets/routes/saturday-4-mile/path.svg",
       "pathAlt": "Saturday 4-mile running route",
+      // Route heading, distance, thumbnail layout and fade.
       "title": {
         
         "headingHtml": "Tilikum Crossing<br/>\n                                    to Steel Bridge",
@@ -117,6 +129,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--svg-scale": "0.15"
         }
       },
+      // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "SATURDAYS",
         "time": "Year-Round — 9:00 am",
@@ -126,10 +139,12 @@ window.ROUTE_GUIDES_CONFIG = {
           "end": 0.28
         }
       },
+      // Start/end are fractions of the full route timeline (0 to 1), not seconds.
       "draw": {
         "start": 0.42,
         "end": 0.88
       },
+      // Markers and landmarks: each occurrence has its own position and fade, even when artwork is shared.
       "elements": [
         {
           "id": "saturday-4-mile-vera-katz",
@@ -143,6 +158,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "anchor": "top-left"
           },
           "fade": {
+            // Section-relative: 0 = route begins, 1 = route ends. Useful for start and post-run markers.
             "basis": "section",
             "start": 0.26,
             "end": 0.33
@@ -178,6 +194,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "anchor": "center"
           },
           "fade": {
+            // Drawing-relative: 0 = stroke begins, 1 = stroke finishes. Use for landmarks along the path.
             "basis": "drawing",
             "start": 0.7,
             "end": 0.75
@@ -237,12 +254,14 @@ window.ROUTE_GUIDES_CONFIG = {
       ]
     },
     {
+      // ROUTE 2 | saturday-2-5-mile-tilikum — independent map, text, path, positions and timing.
       "id": "saturday-2-5-mile-tilikum",
       "mapId": "portland-central",
       "navLabel": "SAT\n2.5 miles\nHawthorne–Tilikum Loop",
       "color": "#942192",
       "path": "assets/routes/saturday-2-5-mile-tilikum/path.svg",
       "pathAlt": "Saturday 2.5-mile Hawthorne–Tilikum running route",
+      // Route heading, distance, thumbnail layout and fade.
       "title": {
         "headingHtml": "Hawthorne Bridge<br/>\n                                    to Tilikum Crossing",
         "distanceHtml": "2.5-MILES SHORT LOOP",
@@ -261,6 +280,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--svg-scale": "0.17"
         }
       },
+      // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "SATURDAYS",
         "time": "Year-Round — 9:00 am",
@@ -270,10 +290,12 @@ window.ROUTE_GUIDES_CONFIG = {
           "end": 0.28
         }
       },
+      // Start/end are fractions of the full route timeline (0 to 1), not seconds.
       "draw": {
         "start": 0.42,
         "end": 0.88
       },
+      // Markers and landmarks: each occurrence has its own position and fade, even when artwork is shared.
       "elements": [
         {
           "id": "saturday-2-5-mile-tilikum-vera-katz",
@@ -287,6 +309,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "anchor": "top-left"
           },
           "fade": {
+            // Section-relative: 0 = route begins, 1 = route ends. Useful for start and post-run markers.
             "basis": "section",
             "start": 0.26,
             "end": 0.33
@@ -323,6 +346,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "zIndex": 6
           },
           "fade": {
+            // Drawing-relative: 0 = stroke begins, 1 = stroke finishes. Use for landmarks along the path.
             "basis": "drawing",
             "start": 0.85,
             "end": 0.9
@@ -382,12 +406,14 @@ window.ROUTE_GUIDES_CONFIG = {
       ]
     },
     {
+      // ROUTE 3 | saturday-5-6-mile — independent map, text, path, positions and timing.
       "id": "saturday-5-6-mile",
       "mapId": "portland-central",
       "navLabel": "SAT\n5–6 miles\nSteel–Tilikum Loop",
       "color": "#017100",
       "path": "assets/routes/saturday-5-6-mile/path.svg",
       "pathAlt": "Saturday 5–6-mile Steel–Tilikum running route",
+      // Route heading, distance, thumbnail layout and fade.
       "title": {
         "headingHtml": "Steel Bridge<br/>\n                                    to Tilikum Crossing<br/>\n                                    With Added Distance",
         "distanceHtml": "5- or 6-MILES LONG LOOP<br/>\n                                    5-MILES: Up to NW 9<sup>th</sup><br/>\n                                    6-MILES: Up to NW 15<sup>th</sup>",
@@ -406,6 +432,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--svg-scale": "0.15"
         }
       },
+      // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "SATURDAYS",
         "time": "Year-Round — 9:00 am",
@@ -415,10 +442,12 @@ window.ROUTE_GUIDES_CONFIG = {
           "end": 0.28
         }
       },
+      // Start/end are fractions of the full route timeline (0 to 1), not seconds.
       "draw": {
         "start": 0.42,
         "end": 0.88
       },
+      // Markers and landmarks: each occurrence has its own position and fade, even when artwork is shared.
       "elements": [
         {
           "id": "saturday-5-6-mile-vera-katz",
@@ -432,6 +461,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "anchor": "top-left"
           },
           "fade": {
+            // Section-relative: 0 = route begins, 1 = route ends. Useful for start and post-run markers.
             "basis": "section",
             "start": 0.26,
             "end": 0.33
@@ -467,6 +497,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "anchor": "center"
           },
           "fade": {
+            // Drawing-relative: 0 = stroke begins, 1 = stroke finishes. Use for landmarks along the path.
             "basis": "drawing",
             "start": 0.13,
             "end": 0.18
@@ -526,12 +557,14 @@ window.ROUTE_GUIDES_CONFIG = {
       ]
     },
     {
+      // ROUTE 4 | saturday-2-5-mile-steel — independent map, text, path, positions and timing.
       "id": "saturday-2-5-mile-steel",
       "mapId": "portland-central",
       "navLabel": "SAT\n2.5 miles\nHawthorne–Steel Loop",
       "color": "#942192",
       "path": "assets/routes/saturday-2-5-mile-steel/path.svg",
       "pathAlt": "Saturday 2.5-mile Hawthorne–Steel running route",
+      // Route heading, distance, thumbnail layout and fade.
       "title": {
         "headingHtml": "Hawthorne Bridge<br/>\n                                    to Steel Bridge",
         "distanceHtml": "2.5-MILES SHORT LOOP",
@@ -550,6 +583,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--svg-scale": "0.25"
         }
       },
+      // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "SATURDAYS",
         "time": "Year-Round — 9:00 am",
@@ -559,10 +593,12 @@ window.ROUTE_GUIDES_CONFIG = {
           "end": 0.28
         }
       },
+      // Start/end are fractions of the full route timeline (0 to 1), not seconds.
       "draw": {
         "start": 0.42,
         "end": 0.88
       },
+      // Markers and landmarks: each occurrence has its own position and fade, even when artwork is shared.
       "elements": [
         {
           "id": "saturday-2-5-mile-steel-vera-katz",
@@ -576,6 +612,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "anchor": "top-left"
           },
           "fade": {
+            // Section-relative: 0 = route begins, 1 = route ends. Useful for start and post-run markers.
             "basis": "section",
             "start": 0.26,
             "end": 0.33
@@ -612,6 +649,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "zIndex": 6
           },
           "fade": {
+            // Drawing-relative: 0 = stroke begins, 1 = stroke finishes. Use for landmarks along the path.
             "basis": "drawing",
             "start": 0.04,
             "end": 0.09
@@ -671,12 +709,14 @@ window.ROUTE_GUIDES_CONFIG = {
       ]
     },
     {
+      // ROUTE 5 | tuesday-4-mile — independent map, text, path, positions and timing.
       "id": "tuesday-4-mile",
       "mapId": "portland-central",
       "navLabel": "TUE\n4 miles\nSteel–Tilikum Loop",
       "color": "#ff2600",
       "path": "assets/routes/tuesday-4-mile/path.svg",
       "pathAlt": "Tuesday 4-mile running route",
+      // Route heading, distance, thumbnail layout and fade.
       "title": {
         "headingHtml": "Tilikum Crossing<br/>\n                                    to Steel Bridge",
         "distanceHtml": "4-MILES LONG LOOP<br/>\n                                    (SIGNATURE ROUTE)",
@@ -698,6 +738,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--svg-scale": "0.15"
         }
       },
+      // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "TUESDAYS",
         "time": "Fall to Spring — 6:00 pm",
@@ -707,10 +748,12 @@ window.ROUTE_GUIDES_CONFIG = {
           "end": 0.28
         }
       },
+      // Start/end are fractions of the full route timeline (0 to 1), not seconds.
       "draw": {
         "start": 0.42,
         "end": 0.88
       },
+      // Markers and landmarks: each occurrence has its own position and fade, even when artwork is shared.
       "elements": [
         {
           "id": "tuesday-4-mile-battleship",
@@ -724,6 +767,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "anchor": "center"
           },
           "fade": {
+            // Section-relative: 0 = route begins, 1 = route ends. Useful for start and post-run markers.
             "basis": "section",
             "start": 0.26,
             "end": 0.33
@@ -759,6 +803,7 @@ window.ROUTE_GUIDES_CONFIG = {
             "anchor": "center"
           },
           "fade": {
+            // Drawing-relative: 0 = stroke begins, 1 = stroke finishes. Use for landmarks along the path.
             "basis": "drawing",
             "start": 0.35,
             "end": 0.4
