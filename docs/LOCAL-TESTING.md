@@ -12,6 +12,9 @@ Open the repository root in VS Code and launch `examples/generic-demo/index.html
 - [ ] Instructions fade smoothly, including rapid switches, without interfering with playback.
 - [ ] Both corner hints appear at route start; on desktop, hover and keyboard focus show the current button action. Playback notifications take priority; narrow screens keep both hints separate.
 - [ ] Hamburger button returns to Explore; selecting another route starts it from the beginning.
+- [ ] Linked landmarks use native cursor and open the correct new tab with no permanent link icon; desktop hover/focus should show a matching control-style caption with an embedded external-link symbol near the artwork’s upper-right corner, with no native tooltip. On touch, tap opens directly without an icon or caption. Swiping/wheeling over the link still takes over. Invisible and inactive links cannot be clicked or tabbed to. Legend icons remain unlinked.
+- [ ] Optional route groups begin collapsed, animate smoothly, close one another, and reset when Explore returns. Check the single-route Tuesday group. Thumbnails on the same map retain shared geographic scale, position and stroke; cards align even when labels wrap. Portland Saturday thumbnails use the 4-mile path as a light-gray reference; Tuesday and generic demo are unchanged.
+- [ ] Pin entrances smoothly fade in enlarged (no mid-fade size jump), settle with the tip fixed, reset on Replay, and do not repeat on reverse scroll. Check on both laptop and phone, including a fresh uncached load. Reduced motion disables entrance animation.
 - [ ] About expands/collapses smoothly; links work; optional PDF appears only if configured.
 - [ ] Direct route links, browser Back/Forward, keyboard focus, Escape and reduced motion behave as intended.
 - [ ] Test desktop and real mobile portrait/landscape, checking labels, route alignment and legibility; inspect the console for errors.

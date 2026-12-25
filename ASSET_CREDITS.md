@@ -21,8 +21,8 @@ The following inventory describes the Portland showcase included in the project.
 | `assets/landmarks/tilikum.png` | Tilikum Crossing; AI-generated illustration | Same review as Steel Bridge. |
 | `assets/landmarks/battleship.png` | Battleship Oregon; AI-generated illustration | Same review as Steel Bridge. |
 | `assets/landmarks/vera-katz.png` | Vera Katz Eastbank Esplanade sign; AI-assisted illustration using a visual reference | Reference-image and sign/artwork rights not confirmed. |
-| `assets/markers/start-finish-flag.png` | AI-generated start/finish marker | Creator reports AI generation; review applicable rights before distribution. |
-| `assets/markers/social-hangout-people.png` | AI-generated social gathering marker | Same review as start/finish marker. |
+| `assets/markers/start-finish-pin.svg` | Original vector start/finish pin, prepared for this project with AI assistance | Original design based on the prior blue flag marker; review applicable rights before distribution. |
+| `assets/markers/social-hangout-pin.svg` | Original vector social-gathering pin, prepared for this project with AI assistance | Original design based on the prior magenta gathering marker. |
 | `assets/routes/saturday-4-mile/path.svg` | Route geometry traced from creator's own Apple Fitness workout reference | Creator reports tracing route lines only, without copying underlying map artwork. Provisionally retained; not separately licensed here. |
 | `assets/routes/saturday-5-6-mile/path.svg` | Same route-tracing workflow | Same status. |
 | `assets/routes/saturday-2-5-mile-steel/path.svg` | Same route-tracing workflow | Same status. |

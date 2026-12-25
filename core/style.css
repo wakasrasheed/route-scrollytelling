@@ -195,7 +195,7 @@ body {
 }
 
 /* ==========================================
-   HTML LEGEND — PNG ICONS + TEXT
+   HTML LEGEND — IMAGE ICONS + TEXT
 ========================================== */
 
 .legend-panel {
@@ -206,22 +206,22 @@ body {
     width: var(--legend-width, 37.5%);
     display: flex;
     flex-direction: column;
-    gap: calc(2 * var(--legend-unit));
-    padding: calc(4 * var(--legend-unit));
-    background: rgba(255, 250, 237, 0.6);
-    border: 1px solid rgba(204, 143, 49, 0.92);
-    border-radius: calc(5 * var(--legend-unit));
-    box-shadow: 0 1px 4px rgba(62, 52, 37, 0.16);
+    gap: var(--legend-gap, calc(2 * var(--legend-unit)));
+    padding: var(--legend-padding, calc(4 * var(--legend-unit)));
+    background: var(--legend-background, rgba(255, 250, 237, 0.6));
+    border: var(--legend-border, 1px solid rgba(204, 143, 49, 0.92));
+    border-radius: var(--legend-radius, calc(5 * var(--legend-unit)));
+    box-shadow: var(--legend-shadow, 0 1px 4px rgba(62, 52, 37, 0.16));
 }
 
 .legend-heading {
-    font-family: Baskerville, "Libre Baskerville", Georgia, serif;
-    font-size: 11px;
+    font-family: var(--legend-font, var(--font-display));
+    font-size: var(--legend-heading-size, 11px);
     font-weight: 700;
-    letter-spacing: 0.12em;
-    text-align: center;
-    color: #26352e;
-    margin-bottom: 2px;
+    letter-spacing: var(--legend-heading-spacing, 0.12em);
+    text-align: var(--legend-heading-align, center);
+    color: var(--legend-color, #26352e);
+    margin-bottom: var(--legend-heading-margin, 2px);
 }
 
 /* Individual legend rows */
@@ -229,17 +229,17 @@ body {
 .legend-entry {
     display: flex;
     align-items: center;
-    gap: calc(3 * var(--legend-unit));
+    gap: var(--legend-entry-gap, calc(3 * var(--legend-unit)));
     min-width: 0;
 }
 
-/* Reusable PNG markers */
+/* Reusable marker images */
 
 .legend-entry-icon {
     display: block;
-    flex: 0 0 calc(22 * var(--legend-unit));
-    width: calc(22 * var(--legend-unit));
-    height: calc(22 * var(--legend-unit));
+    flex: 0 0 var(--legend-icon-size, calc(22 * var(--legend-unit)));
+    width: var(--legend-icon-size, calc(22 * var(--legend-unit)));
+    height: var(--legend-icon-size, calc(22 * var(--legend-unit)));
     object-fit: contain;
 }
 
@@ -247,11 +247,11 @@ body {
 
 .legend-entry-label {
     min-width: 0;
-    font-family: Baskerville, "Libre Baskerville", Georgia, serif;
-    font-size: 13px;
-    font-weight: 600;
+    font-family: var(--legend-font, var(--font-display));
+    font-size: var(--legend-label-size, 13px);
+    font-weight: var(--legend-label-weight, 600);
     line-height: 1.1;
-    color: #26352e;
+    color: var(--legend-color, #26352e);
 }
 
 .meeting-info-layer,
@@ -382,9 +382,9 @@ body {
     white-space: var(--meeting-white-space, normal);
     color: var(--meeting-color, #2361bf);
     text-align: var(--meeting-align, right);
-    text-shadow: 0 0 4px rgba(30, 90, 255, 0.45),
+    text-shadow: var(--meeting-shadow, 0 0 4px rgba(30, 90, 255, 0.45),
         0 0 10px rgba(30, 90, 255, 0.30),
-        0 0 18px rgba(30, 90, 255, 0.15);
+        0 0 18px rgba(30, 90, 255, 0.15));
 }
 
 .meeting-text-content .meeting-day {
@@ -392,6 +392,7 @@ body {
     font-size: var(--meeting-day-size, clamp(0.75rem, calc(20 * var(--map-unit)), 1.375rem));
     font-weight: var(--meeting-day-weight, 700);
     font-style: var(--meeting-day-style, normal);
+    letter-spacing: var(--meeting-day-letter-spacing, inherit);
     text-decoration: var(--meeting-day-decoration, underline);
 }
 
@@ -407,6 +408,7 @@ body {
     font-size: var(--meeting-location-size, inherit);
     font-weight: var(--meeting-location-weight, inherit);
     font-style: var(--meeting-location-style, normal);
+    color: var(--meeting-location-color, inherit);
 }
 
 /* About content: unboxed text with inline resource links. */
@@ -479,7 +481,7 @@ html {
 }
 
 body {
-    background: #f7f5ef;
+    background: #ffffff;
 }
 
 .story-section.route-section {
@@ -508,7 +510,7 @@ body:not(.route-active) .story-sections {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: clamp(12px,3vw,32px);
-    background: rgba(250,248,242,.76);
+    background: rgba(255,255,255,.76);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -552,6 +554,13 @@ body:not(.route-active) .story-sections {
     margin: 14px 0 20px;
     color: #42534d;
 }
+.landing-kicker.has-instruction { margin-bottom: 5px; }
+.landing-instruction {
+    font-size: 12px;
+    line-height: 1.3;
+    color: #42534d;
+    margin: 0 0 18px;
+}
 
 .menu-route-grid {
     display: flex;
@@ -571,7 +580,7 @@ body:not(.route-active) .story-sections {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 7px;
     color: #253329;
     cursor: pointer;
@@ -585,11 +594,15 @@ body:not(.route-active) .story-sections {
 
 .menu-route-icon {
     display: block;
+    position: relative;
+    flex-shrink: 0;
     width: 75px;
     height: 61px;
 }
 
 .menu-route-icon svg,.menu-route-icon img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -756,6 +769,7 @@ body:not(.route-active) .story-sections {
 .menu-label-line:last-child:not(:first-child) {
     font-size: 12px;
     font-weight: 400;
+    min-height: 2.5em;
 }
 
 #about-content .resources-grid {
@@ -916,4 +930,125 @@ body:not(.route-active) .story-sections {
     #explore-toggle:not([hidden]) + .explore-notice {
         transition: none !important;
     }
+}
+
+/* Native landmark links. Hidden artwork cannot intercept input. */
+.landmark-link {
+    position: relative;
+    display: block;
+    pointer-events: none;
+    color: inherit;
+    text-decoration: none;
+}
+.landmark-link.is-available {
+    pointer-events: auto;
+    cursor: pointer;
+}
+.landmark-link:focus-visible {
+    outline: 2px solid #246c9c;
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* The external-link icon exists only inside the shared desktop caption.
+   The notice inherits Explore/playback colors, transition and typography. */
+.playback-notice.landmark-notice {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    left: 8px;
+    right: auto;
+    top: 8px;
+    z-index: 24;
+    max-width: min(230px, calc(100% - 16px));
+    min-height: 44px;
+    text-align: center;
+    justify-content: center;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+.landmark-notice::after {
+    content: "";
+    flex: 0 0 20px;
+    height: 20px;
+    background: url("assets/external-link.svg")
+                center / contain no-repeat;
+}
+@media (hover: hover) and (pointer: fine) {
+    .playback-notice.landmark-notice { display: flex; }
+}
+
+/* The layer's bottom-center anchor stays fixed while only its SVG image scales. */
+.landmark-layer.pin-enter .landmark-image {
+    transform-origin: 50% 100%;
+    animation: pin-entrance 1.2s ease-in-out both;
+}
+@keyframes pin-entrance {
+    0% { transform: scale(2); }
+    21% { transform: scale(1.85); }
+    54% { transform: scale(.95); }
+    75% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Optional grouped menu; the same rotating triangle as About this Guide. */
+#explore-route-list {
+    display: grid;
+    gap: 9px;
+}
+.menu-route-group {
+    width: min(100%, 600px);
+    margin: 0 auto;
+    border: 1px solid #8b968b66;
+    border-radius: 10px;
+    background: rgba(255,255,255,.55);
+}
+.menu-group-toggle {
+    display: grid;
+    grid-template-columns: 16px 1fr 16px;
+    align-items: center;
+    width: 100%;
+    min-height: 61px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #253329;
+    cursor: pointer;
+    font-family: var(--font-ui);
+}
+.menu-group-toggle:hover { background: rgba(255,255,255,.55); }
+.menu-group-text { grid-column: 2; display: grid; gap: 4px; }
+.menu-group-heading { font-size: 14px; font-weight: 700; letter-spacing: .045em; }
+.menu-group-location { font-size: 11px; letter-spacing: .045em; color: #42534d; }
+.menu-group-toggle .about-caret {
+    grid-column: 3;
+    justify-self: center;
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
+    transition: transform .5s ease;
+}
+.menu-group-toggle[aria-expanded="true"] .about-caret { transform: rotate(180deg); }
+.menu-group-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .5s ease, opacity .45s ease;
+}
+.menu-group-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
+.menu-group-inner { min-height: 0; overflow: hidden; }
+.menu-group-inner .menu-route-grid { padding: 0 8px 10px; }
+.menu-group-inner .menu-route-button { flex: 0 1 calc(25% - 8px); min-width: 104px; }
+.menu-route-icon { width: 72px; height: 72px; }
+@media (max-width: 540px) {
+    .menu-group-inner .menu-route-button { flex-basis: calc(50% - 8px); }
+    .menu-route-icon { width: 61px; height: 61px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .landmark-layer.pin-enter .landmark-image { animation: none; }
+    .menu-group-panel, .menu-group-toggle .about-caret { transition: none; }
 }

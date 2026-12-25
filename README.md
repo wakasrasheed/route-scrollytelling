@@ -42,8 +42,10 @@ Use a local HTTP server, not a double-click on the HTML file. Browsers can block
 - Automatic SVG route drawing with seamless forward/reverse manual scrolling and a single Play/Pause/Replay button.
 - Multiple routes sharing one map, or multiple maps with different dimensions and independent legends.
 - Smooth map crossfades when selecting a route on another map; the configured opening map returns when Explore opens.
+- Optional clickable landmarks and meeting pins with reusable asset-level links and optional desktop-only hover captions.
 - Configurable route titles, colors, meeting details, landmarks, markers and animation timing.
-- Automatically generated responsive route menu, compact meeting schedules and direct route links.
+- Automatically scaled route thumbnails with a shared geographic frame per map, optional reference-route traces and expandable route groups, compact schedules and direct route links.
+- Optional pin entrance animation with a geographic bottom-center anchor.
 - Expandable About this Guide text and optional direct PDF link.
 - Responsive map layout for desktop and mobile screens.
 - Keyboard navigation, screen-reader descriptions and reduced-motion support.

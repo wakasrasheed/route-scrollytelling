@@ -89,7 +89,8 @@ window.ROUTE_GUIDES_CONFIG = {
       }
     }
   ],
-  // 03 | ASSETS: reusable named image files. Changing a file here affects every reference to that asset.
+  // 03 | ASSETS: reusable named images and optional links. A link is shared by every route occurrence.
+  // Fictional places have no real map pins. The bridge and café link to general information only.
   "assets": {
     "start-finish": {
       "image": "assets/markers/start-finish.svg"
@@ -98,13 +99,21 @@ window.ROUTE_GUIDES_CONFIG = {
       "image": "assets/markers/hangout.svg"
     },
     "footbridge": {
-      "image": "assets/landmarks/footbridge.svg"
+      "image": "assets/landmarks/footbridge.svg",
+      "link": {
+        "url": "https://en.wikipedia.org/wiki/Footbridge",
+        "label": "Learn about footbridges (illustrative)"
+      }
     },
     "park": {
       "image": "assets/landmarks/park.svg"
     },
     "cafe": {
-      "image": "assets/landmarks/cafe.svg"
+      "image": "assets/landmarks/cafe.svg",
+      "link": {
+        "url": "https://en.wikipedia.org/wiki/Coffeehouse",
+        "label": "Learn about coffeehouses (illustrative)"
+      }
     },
     "scenic-overlook": {
       "image": "assets/landmarks/scenic-overlook.svg"
@@ -193,12 +202,13 @@ window.ROUTE_GUIDES_CONFIG = {
           "role": "start-marker",
           "alt": "Start and finish at Westbank Trail",
           // left/top locate the anchor on the map; width is a percentage of map width.
+          "entrance": "bounce",
           "position": {
             "left": "22.5%",
             "top": "35%",
             "width": "5%",
             // center places the image center at left/top; top-left uses its upper-left corner.
-            "anchor": "center",
+            "anchor": "bottom-center",
             // Larger whole numbers put this layer above lower-numbered layers.
             "zIndex": 7
           },
@@ -235,11 +245,12 @@ window.ROUTE_GUIDES_CONFIG = {
           "asset": "hangout",
           "role": "hangout-marker",
           "alt": "Post-run café gathering",
+          "entrance": "bounce",
           "position": {
             "left": "31%",
             "top": "48.125%",
             "width": "4.25%",
-            "anchor": "center",
+            "anchor": "bottom-center",
             "zIndex": 7
           },
           "fade": {
@@ -332,11 +343,12 @@ window.ROUTE_GUIDES_CONFIG = {
           "asset": "start-finish",
           "role": "start-marker",
           "alt": "Start and finish at Eastbank Plaza",
+          "entrance": "bounce",
           "position": {
             "left": "63.75%",
             "top": "81.25%",
             "width": "5%",
-            "anchor": "center",
+            "anchor": "bottom-center",
             "zIndex": 7
           },
           "fade": {
@@ -370,11 +382,12 @@ window.ROUTE_GUIDES_CONFIG = {
           "asset": "hangout",
           "role": "hangout-marker",
           "alt": "Post-run café gathering",
+          "entrance": "bounce",
           "position": {
             "left": "57.5%",
             "top": "75.125%",
             "width": "4.25%",
-            "anchor": "center",
+            "anchor": "bottom-center",
             "zIndex": 7
           },
           "fade": {
@@ -466,11 +479,12 @@ window.ROUTE_GUIDES_CONFIG = {
           "asset": "start-finish",
           "role": "start-marker",
           "alt": "Start and finish at Woodland Trailhead",
+          "entrance": "bounce",
           "position": {
             "left": "13.5%",
             "top": "70%",
             "width": "4.5%",
-            "anchor": "center",
+            "anchor": "bottom-center",
             "zIndex": 7
           },
           "fade": {

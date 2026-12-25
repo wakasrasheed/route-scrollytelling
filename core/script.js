@@ -112,7 +112,7 @@
                     }
 
                     if (position.anchor !== undefined &&
-                        !["center", "top-left"].includes(position.anchor)) {
+                        !["center", "top-left", "bottom-center"].includes(position.anchor)) {
                         errors.push(
                             `Element '${elementId}' has an unknown position.anchor: '${position.anchor}'.`
                         );
@@ -372,6 +372,8 @@
             legend.style.setProperty("--legend-top", map.legend.top || "68.2%");
             legend.style.setProperty("--legend-left", map.legend.left || "62.5%");
             legend.style.setProperty("--legend-width", map.legend.width || "37.5%");
+            // Optional per-map visual styling; placement remains independently configurable.
+            applyCustomProperties(legend, map.legend.layout || {});
 
             if (map.legend.items?.length) {
                 // HTML legend with reusable image icons
@@ -424,6 +426,64 @@
         mapElements.set(map.id, { canvas, legend, background });
     }
 
+    // Optional landmark links inherit the asset default. An occurrence can override it
+    // or explicitly disable it with link: false. Only absolute HTTP(S) URLs are accepted.
+    function resolveLandmarkLink(item, asset) {
+        const link = item.link === undefined ? asset.link : item.link;
+        if (link === undefined || link === false) return null;
+        try {
+            if (typeof link?.url !== "string" || !link.url.trim()) throw new Error();
+            const url = new URL(link.url);
+            if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+            return {
+                url: url.href,
+                label: link.label || item.alt || asset.alt || item.asset,
+                caption: typeof link.caption === "string" && link.caption.trim() ? link.caption.trim() :
+                    (link.label || item.alt || asset.alt || item.asset),
+                indicator: link.indicator !== false
+            };
+        } catch {
+            console.warn("Route Guides: invalid HTTP(S) link for '" + (item.id || item.asset) + "'.");
+            return null;
+        }
+    }
+
+    // Native links become interactive only once sufficiently visible. This state
+    // must not start or cancel the pin entrance; the animation begins with the fade.
+    function setLandmarkVisibility(element, visible) {
+        if (element.visible === visible) return;
+        element.visible = visible;
+        if (element.anchor) {
+            element.anchor.classList.toggle("is-available", visible);
+            element.anchor.tabIndex = visible ? 0 : -1;
+            element.anchor.setAttribute("aria-hidden", String(!visible));
+            if (!visible) hideLandmarkNotice(element.anchor);
+            if (!visible && document.activeElement === element.anchor) {
+                byId("play-toggle").focus({ preventScroll: true });
+            }
+        }
+    }
+
+    // Scale the pin image around its bottom tip as soon as the route fade starts,
+    // not when the link becomes clickable. Reverse scrolling never restarts it.
+    function updatePinEntrance(element, opacity) {
+        if (!element.bounce) return;
+        if (opacity <= 0 || element.failed) {
+            element.layer.classList.remove("pin-enter");
+        } else if (!element.introduced) {
+            element.introduced = true;
+            if (!reducedMotionQuery.matches) element.layer.classList.add("pin-enter");
+        }
+    }
+
+    function resetLandmarkElements(record) {
+        for (const element of record.elements) {
+            setLandmarkVisibility(element, false);
+            element.layer.classList.remove("pin-enter");
+            element.introduced = false;
+        }
+    }
+
     // 05 | Build a separate visual scene and accessible scroll section for each route, even when
     // routes share a map or artwork.
     function createRoute(route) {
@@ -468,8 +528,10 @@
 
         const scene = create("div", "route-scene", map.canvas);
         scene.id = `${route.id}-scene`;
-        scene.setAttribute("aria-hidden", "true"); // Screen-reader text lives in the route section.
+        scene.setAttribute("aria-hidden", "true"); // Only the active scene exposes its visible links.
+        scene.inert = true;
         const routeLayer = create("div", "route-layer", scene);
+        routeLayer.setAttribute("aria-hidden", "true");
         const svgContainer = create("div", "route-svg", routeLayer);
         svgContainer.id = `${route.id}-svg`;
         svgContainer.dataset.svgSrc = route.path;
@@ -482,6 +544,7 @@
         if (route.title) {
             title = create("div", "route-title-layer", scene);
             title.id = `${route.id}-title`;
+            title.setAttribute("aria-hidden", "true");
             applyCustomProperties(title, route.title.layout);
             const content = create("div", "route-title-content", title);
             const icon = create("div", "route-title-icon", content);
@@ -513,6 +576,7 @@
         if (route.meeting) {
             meeting = create("div", "meeting-info-layer", scene);
             meeting.id = `${route.id}-text`;
+            meeting.setAttribute("aria-hidden", "true");
             applyCustomProperties(meeting, route.meeting.layout);
             const content = create("div", "meeting-text-content", meeting);
             create("div", "meeting-day", content, route.meeting.day || "");
@@ -539,12 +603,36 @@
             }
             if (position.anchor === "center") {
                 layer.style.transform = "translate(-50%, -50%)";
+            } else if (position.anchor === "bottom-center") {
+                layer.style.transform = "translate(-50%, -100%)";
             }
             if (position.zIndex !== undefined) layer.style.zIndex = String(position.zIndex);
 
-            const image = create("img", "landmark-image", layer);
+            const link = resolveLandmarkLink(item, asset);
+            let anchor = null;
+            if (link) {
+                anchor = create("a", "landmark-link", layer);
+                anchor.href = link.url;
+                anchor.target = "_blank";
+                anchor.rel = "noopener noreferrer";
+                anchor.setAttribute("aria-label", link.label + " (opens in a new tab)");
+                anchor.setAttribute("aria-hidden", "true");
+                anchor.tabIndex = -1;
+            } else {
+                layer.setAttribute("aria-hidden", "true");
+            }
 
+            const image = create("img", "landmark-image", anchor || layer);
             image.alt = item.alt || asset.alt || "";
+            image.draggable = false;
+            if (anchor && link.indicator) {
+                attachLandmarkNotice(anchor, link.caption);
+            }
+
+            const element = {
+                item, layer, anchor, image, visible: false, introduced: false, failed: false,
+                bounce: item.entrance === "bounce" && position.anchor === "bottom-center"
+            };
 
             image.addEventListener("error", () => {
                 console.warn(
@@ -553,11 +641,14 @@
                 );
 
                 layer.style.display = "none";
+                element.failed = true;
+                setLandmarkVisibility(element, false);
+                updatePinEntrance(element, 0);
             }, { once: true });
 
             image.src = asset.image;
 
-            elements.push({ item, layer });
+            elements.push(element);
         }
 
         // Keep the configuration and generated elements together so rendering does not need to
@@ -565,6 +656,15 @@
         const record = { route, section, scene, svgContainer, title, meeting, elements };
         routeRecords.push(record);
         record.ready = loadRouteSVG(record);
+        // Decode the tiny SVG pin images before playback where supported. A timeout
+        // on selection protects the guide from a missing or slow image.
+        record.pinsReady = Promise.all(elements.filter(el => el.bounce).map(({image}) =>
+            typeof image.decode === "function" ? image.decode().catch(() => {}) :
+                image.complete ? Promise.resolve() : new Promise(resolve => {
+                    image.addEventListener("load", resolve, { once: true });
+                    image.addEventListener("error", resolve, { once: true });
+                })
+        ));
     }
 
     // 06 | Fetch trusted local SVG artwork and insert it into the scene. Measure each drawable
@@ -598,7 +698,8 @@
                 throw new Error("SVG contains no drawable paths");
             }
             routeAnimations.set(route.id, paths);
-            buildMenuIcon(record);
+            const bounds = svgContainer.querySelector("svg").getBBox();
+            record.menuBounds = { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height };
             if (active === record) render(progress);
         } catch (error) {
             console.error(
@@ -653,10 +754,15 @@
             const timing = route.meeting.fade || { start: 0.20, end: 0.28 };
             meeting.style.opacity = String(opacityBetween(progress, timing.start, timing.end));
         }
-        for (const { item, layer } of elements) {
+        for (const element of elements) {
+            const { item, layer } = element;
             const fade = item.fade || { basis: "section", start: 0, end: 0.10 };
             const basis = fade.basis === "drawing" ? drawingProgress : progress;
-            layer.style.opacity = String(opacityBetween(basis, fade.start, fade.end));
+            const opacity = opacityBetween(basis, fade.start, fade.end);
+            updatePinEntrance(element, opacity);
+            layer.style.opacity = String(opacity);
+            // No invisible hit targets: link becomes interactive once sufficiently visible.
+            setLandmarkVisibility(element, opacity >= 0.65 && !element.failed);
         }
         scene.style.opacity = "1";
     }
@@ -674,6 +780,67 @@
     let hintActive = false, hoverTimer = 0, exploreTimer = 0;
     let playHovered = false, playFocused = false;
     const hoverQuery = matchMedia("(hover: hover) and (pointer: fine)");
+    // One custom caption lives above the scenes, not inside an artwork's stacking
+    // context. It shares the control notices' appearance and never intercepts input.
+    const landmarkNotice = create("div", "playback-notice landmark-notice", stage);
+    landmarkNotice.setAttribute("aria-hidden", "true");
+    let landmarkNoticeAnchor = null, landmarkNoticeTimer = 0;
+
+    function hideLandmarkNotice(anchor = null) {
+        if (anchor && landmarkNoticeAnchor !== anchor) return;
+        clearTimeout(landmarkNoticeTimer);
+        landmarkNoticeAnchor = null;
+        landmarkNotice.classList.remove("is-visible");
+    }
+
+    function placeLandmarkNotice(anchor) {
+        const stageBox = stage.getBoundingClientRect();
+        const box = anchor.getBoundingClientRect();
+        const caption = landmarkNotice.getBoundingClientRect();
+        const gap = 4, edge = 8;
+        const width = caption.width, height = caption.height;
+        // Keep the caption beside the artwork's upper-right corner rather than
+        // floating beside its vertical center. Fall below only at the top edge.
+        const x = box.right - stageBox.left - width;
+        let y = box.top - stageBox.top - height - gap;
+        if (y < edge) y = box.bottom - stageBox.top + gap;
+        landmarkNotice.style.left = Math.max(edge, Math.min(x, stageBox.width - width - edge)) + "px";
+        landmarkNotice.style.top = Math.max(edge, Math.min(y, stageBox.height - height - edge)) + "px";
+    }
+
+    function scheduleLandmarkNotice(anchor, caption) {
+        if (!hoverQuery.matches) return;
+        hideLandmarkNotice();
+        landmarkNoticeAnchor = anchor;
+        landmarkNoticeTimer = setTimeout(() => {
+            if (!hoverQuery.matches || landmarkNoticeAnchor !== anchor || !anchor.classList.contains("is-available")) return;
+            landmarkNotice.textContent = caption;
+            placeLandmarkNotice(anchor);
+            landmarkNotice.classList.add("is-visible");
+        }, reducedMotionQuery.matches ? 0 : 300);
+    }
+
+    // Touch devices have plain native links, with no persistent icon or caption.
+    hoverQuery.addEventListener?.("change", () => {
+        if (!hoverQuery.matches) hideLandmarkNotice();
+    });
+
+    function attachLandmarkNotice(anchor, caption) {
+        anchor.addEventListener("pointerenter", event => {
+            if (hoverQuery.matches && event.pointerType !== "touch") scheduleLandmarkNotice(anchor, caption);
+        });
+        anchor.addEventListener("pointerleave", () => {
+            if (!anchor.matches(":focus-visible")) hideLandmarkNotice(anchor);
+        });
+        anchor.addEventListener("focus", () => {
+            if (anchor.matches(":focus-visible")) scheduleLandmarkNotice(anchor, caption);
+        });
+        anchor.addEventListener("blur", () => {
+            if (!(hoverQuery.matches && anchor.matches(":hover"))) hideLandmarkNotice(anchor);
+        });
+        anchor.addEventListener("click", () => hideLandmarkNotice(anchor));
+    }
+
     const wantsPlaybackHover = () => active && mode !== "loading" && (playHovered || playFocused);
     // Build separate desktop and mobile instruction text; CSS chooses which gesture wording is
     // visible.
@@ -822,7 +989,7 @@
         if (!active || mode === "loading") return;
         stopFrame();
         if (reducedMotionQuery.matches) { hideHint(); render(1); syncScroll(); return; }
-        if (progress >= 1) { mode = "manual"; render(0); syncScroll(); }
+        if (progress >= 1) { resetLandmarkElements(active); mode = "manual"; render(0); syncScroll(); }
         mode = "auto"; updateControls();
         showHint("Playing automatically", "{gesture} to take over");
         frame = requestAnimationFrame(tick);
@@ -839,8 +1006,14 @@
     function clearRoute() {
         playHovered = false; playFocused = false;
         clearTimeout(exploreTimer); toggle.classList.remove("is-introduced");
-        stopFrame(); hideHint();
-        for (const record of routeRecords) { record.scene.style.opacity = "0"; record.section.hidden = true; }
+        stopFrame(); hideHint(); hideLandmarkNotice();
+        for (const record of routeRecords) {
+            record.scene.inert = true;
+            record.scene.setAttribute("aria-hidden", "true");
+            resetLandmarkElements(record);
+            record.scene.style.opacity = "0";
+            record.section.hidden = true;
+        }
         active = null; controls.hidden = true; progress = 0;
         document.body.classList.remove("route-active");
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -868,7 +1041,8 @@
     }
     function showHome(push = true, focus = true) {
         generation++; clearRoute(); mode = "home";
-        setMap(introMapId, false); setOverlay(menu, true); setAbout(false);
+        setMap(introMapId, false); setRouteGroup(null); setOverlay(menu, true); setAbout(false);
+        menu.scrollTop = 0;
         toggle.setAttribute("aria-expanded", "true"); toggle.hidden = true;
         if (push) writeHash("intro");
         if (focus) byId("intro-title").focus({ preventScroll: true });
@@ -894,68 +1068,168 @@
         if (push) writeHash(record.route.id);
         toggle.focus({ preventScroll: true });
         const background = mapElements.get(record.route.mapId).background;
-        await Promise.all([record.ready, background.decode?.().catch(() => { }) || Promise.resolve(),
+        await Promise.all([record.ready, Promise.race([record.pinsReady, new Promise(resolve => setTimeout(resolve, 1500))]), background.decode?.().catch(() => { }) || Promise.resolve(),
         new Promise(resolve => setTimeout(resolve, reducedMotionQuery.matches ? 0 : changed ? 500 : 400))]);
         if (token !== generation) return;
+        record.scene.inert = false;
+        record.scene.removeAttribute("aria-hidden");
         mode = "manual"; render(0); syncScroll(); startAuto(); introduceExplore();
     }
-    // Generate an Explore thumbnail from the bounds of the SVG geometry; clone it so thumbnail
-    // styling cannot alter the animated route.
-    function buildMenuIcon(record) {
-        const target = buttons.get(record.route.id)?.querySelector(".menu-route-icon");
+    // All routes sharing a map use the same square viewBox. Union the geometry
+    // bounds in map coordinates so shorter routes keep their true relative size.
+    function sharedThumbnailFrame(records) {
+        const boxes = records.map(record => record.menuBounds).filter(b =>
+            b && [b.x, b.y, b.width, b.height].every(Number.isFinite) && Math.max(b.width, b.height) > 0);
+        if (!boxes.length) return null;
+        const left = Math.min(...boxes.map(b => b.x));
+        const top = Math.min(...boxes.map(b => b.y));
+        const right = Math.max(...boxes.map(b => b.x + b.width));
+        const bottom = Math.max(...boxes.map(b => b.y + b.height));
+        const side = Math.max(right - left, bottom - top) * 1.18;
+        return { x: (left + right - side) / 2, y: (top + bottom - side) / 2, side };
+    }
+
+    // Clone the route; each trace shares the map's thumbnail frame, never
+    // modifies the animated map SVG, and retains the original geographic geometry.
+    function createMenuTrace(record, frame, color) {
         const source = record.svgContainer.querySelector("svg");
-        if (!target || !source || record.route.title?.icon) return;
-        const paths = [...source.querySelectorAll("path")];
-        if (!paths.length) return;
-        // Crop the original map-sized SVG to the actual route geometry.
-        const boxes = paths.map(path => path.getBBox());
-        const left = Math.min(...boxes.map(b => b.x)), top = Math.min(...boxes.map(b => b.y));
-        const width = Math.max(...boxes.map(b => b.x + b.width)) - left, height = Math.max(...boxes.map(b => b.y + b.height)) - top;
-        const pad = Math.max(width, height) * 0.09 || 1;
+        if (!source || !frame || !record.menuBounds) return null;
+        const {x, y, side} = frame;
         const icon = source.cloneNode(true);
-        icon.setAttribute("viewBox", `${left - pad} ${top - pad} ${width + 2 * pad} ${height + 2 * pad}`);
+        icon.setAttribute("viewBox", `${x} ${y} ${side} ${side}`);
+        icon.setAttribute("preserveAspectRatio", "xMidYMid meet");
         icon.setAttribute("aria-hidden", "true"); icon.removeAttribute("id");
         icon.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
         icon.querySelectorAll("path").forEach(path => {
             path.style.strokeDasharray = "none"; path.style.strokeDashoffset = "0";
-            path.style.stroke = record.route.color || "#60766b"; path.style.strokeWidth = Math.max(width, height) * 0.035;
+            path.style.stroke = color;
+            path.style.strokeWidth = side * 0.032;
         });
-        target.replaceChildren(icon);
+        return icon;
     }
-    // Build buttons in configuration order. navLabel supplies display lines and meeting.time
-    // supplies the compact schedule; no separate day category is needed.
-    function initializeNavigation() {
-        const grid = create("div", "menu-route-grid", routeList);
-        for (const record of routeRecords) {
-            const route = record.route;
-            const button = create("button", "menu-route-button", grid); button.type = "button";
-            const icon = create("span", "menu-route-icon", button); icon.setAttribute("aria-hidden", "true");
-            const img = create("img", "", icon); img.src = route.title?.icon || route.path; img.alt = "";
-            const label = create("span", "menu-route-label", button);
-            if (route.color) label.style.setProperty("--menu-route-color", route.color);
-            const lines = String(route.navLabel || route.id).split(/\r?\n/);
-            const meetingTime = typeof route.meeting?.time === "string" ? route.meeting.time.trim() : "";
-            // Keep the season or other qualifier in the full meeting information.
-            // When a conventional clock time is present, show that compactly here.
-            const clock = meetingTime.match(/\b\d{1,2}:\d{2}\s*(?:am|pm)\b/i);
-            const shortTime = clock ? clock[0].toUpperCase() : meetingTime;
-            lines.forEach((line, i) => {
-                const className = lines.length > 1 && i === 0 ? "menu-label-first" :
-                    lines.length > 2 && i === 1 ? "menu-label-line menu-label-distance" : "menu-label-line";
-                const row = create("span", className, label, line);
-                if (i === 0 && shortTime && lines.length > 1 && !line.toLowerCase().includes(shortTime.toLowerCase())) {
-                    row.append(document.createTextNode(" · "));
-                    const time = create("span", "menu-label-time", row, shortTime);
-                    time.title = meetingTime;
+
+    // An optional reference is scoped to the route's configured group and must
+    // share its map. It is drawn beneath the selected route, only in the menu.
+    function thumbnailReference(record, records, groups) {
+        const group = groups.find(group => group?.id === record.route.groupId);
+        const referenceId = group?.thumbnailReferenceRouteId;
+        if (!referenceId || referenceId === record.route.id) return null;
+        return records.find(candidate => candidate.route.id === referenceId &&
+            candidate.route.mapId === record.route.mapId) || null;
+    }
+
+    function buildMenuIcon(record, frame, reference = null) {
+        const target = buttons.get(record.route.id)?.querySelector(".menu-route-icon");
+        if (!target || record.route.title?.icon) return;
+        const icon = createMenuTrace(record, frame, record.route.color || "#60766b");
+        if (!icon) return;
+        const underlay = reference ? createMenuTrace(reference, frame, "#C6CAC7") : null;
+        target.replaceChildren(...(underlay ? [underlay, icon] : [icon]));
+    }
+
+    // Wait for every route on each map, then update its thumbnails together.
+    // Another map can finish independently. Explicit custom icons remain unchanged.
+    function initializeMenuThumbnails() {
+        const groups = Array.isArray(config.site.routeGroups) ? config.site.routeGroups : [];
+        for (const map of config.maps) {
+            const records = routeRecords.filter(record => record.route.mapId === map.id);
+            Promise.all(records.map(record => record.ready)).then(() => {
+                const frame = sharedThumbnailFrame(records);
+                for (const record of records) {
+                    buildMenuIcon(record, frame, thumbnailReference(record, records, groups));
                 }
             });
-            if (lines.length === 1 && shortTime && !lines[0].toLowerCase().includes(shortTime.toLowerCase())) {
-                const time = create("span", "menu-label-time", label, shortTime);
-                time.title = meetingTime;
-            }
-            buttons.set(route.id, button); buildMenuIcon(record);
-            button.addEventListener("click", () => selectRoute(record));
         }
+    }
+
+    // Optional accordion groups use the same disclosure styling as About this Guide.
+    // A route without a valid group stays in the flat menu; no routes are lost.
+    const routeGroupPanels = new Map();
+
+    function setRouteGroup(id) {
+        for (const [key, { button, panel }] of routeGroupPanels) {
+            const open = key === id;
+            button.setAttribute("aria-expanded", String(open));
+            panel.classList.toggle("is-open", open);
+            panel.inert = !open;
+            panel.setAttribute("aria-hidden", String(!open));
+        }
+    }
+
+    function shortMeetingTime(route) {
+        const time = typeof route.meeting?.time === "string" ? route.meeting.time.trim() : "";
+        const clock = time.match(/\b\d{1,2}:\d{2}\s*(?:am|pm)\b/i);
+        return clock ? clock[0].toUpperCase() : time;
+    }
+
+    function createRouteButton(record, grid, sharedSchedule = false) {
+        const route = record.route;
+        const button = create("button", "menu-route-button", grid); button.type = "button";
+        const icon = create("span", "menu-route-icon", button); icon.setAttribute("aria-hidden", "true");
+        const img = create("img", "", icon); img.src = route.title?.icon || route.path; img.alt = "";
+        const label = create("span", "menu-route-label", button);
+        if (route.color) label.style.setProperty("--menu-route-color", route.color);
+        const lines = String(route.navLabel || route.id).split(/\r?\n/);
+        const shortTime = shortMeetingTime(route);
+        // The group's header already gives the meeting schedule; the standard three-line
+        // day/distance/name label can omit its first line inside that group.
+        lines.forEach((line, i) => {
+            if (sharedSchedule && lines.length > 2 && i === 0) return;
+            const className = lines.length > 1 && i === 0 ? "menu-label-first" :
+                lines.length > 2 && i === 1 ? "menu-label-line menu-label-distance" : "menu-label-line";
+            const row = create("span", className, label, line);
+            if (!sharedSchedule && i === 0 && shortTime && lines.length > 1 && !line.toLowerCase().includes(shortTime.toLowerCase())) {
+                row.append(document.createTextNode(" · "));
+                const time = create("span", "menu-label-time", row, shortTime);
+                time.title = route.meeting.time;
+            }
+        });
+        if (!sharedSchedule && lines.length === 1 && shortTime && !lines[0].toLowerCase().includes(shortTime.toLowerCase())) {
+            const time = create("span", "menu-label-time", label, shortTime);
+            time.title = route.meeting.time;
+        }
+        button.setAttribute("aria-label", [route.navLabel || route.id, shortTime].filter(Boolean).join(" ").replace(/\n/g, " "));
+        buttons.set(route.id, button);
+        button.addEventListener("click", () => selectRoute(record));
+    }
+
+    function initializeNavigation() {
+        const used = new Set();
+        const groups = Array.isArray(config.site.routeGroups) ? config.site.routeGroups : [];
+        for (const group of groups) {
+            if (!group?.id || !group.label || routeGroupPanels.has(group.id)) continue;
+            const records = routeRecords.filter(r => r.route.groupId === group.id);
+            if (!records.length) continue;
+            const times = [...new Set(records.map(r => shortMeetingTime(r.route)))];
+            const sharedSchedule = times.length === 1 && Boolean(times[0]);
+            const wrapper = create("div", "menu-route-group", routeList);
+            const button = create("button", "menu-group-toggle", wrapper);
+            button.type = "button";
+            const text = create("span", "menu-group-text", button);
+            create("span", "menu-group-heading", text, group.label + (sharedSchedule ? " · " + times[0] : ""));
+            if (group.location) create("span", "menu-group-location", text, group.location);
+            const caret = create("span", "about-caret", button);
+            caret.setAttribute("aria-hidden", "true");
+            const panel = create("div", "menu-group-panel", wrapper);
+            panel.id = "menu-group-panel-" + routeGroupPanels.size;
+            button.setAttribute("aria-controls", panel.id);
+            const inner = create("div", "menu-group-inner", panel);
+            const grid = create("div", "menu-route-grid", inner);
+            routeGroupPanels.set(group.id, {button, panel});
+            button.addEventListener("click", () => {
+                setRouteGroup(button.getAttribute("aria-expanded") === "true" ? null : group.id);
+            });
+            for (const record of records) {
+                createRouteButton(record, grid, sharedSchedule);
+                used.add(record);
+            }
+        }
+        const remaining = routeRecords.filter(r => !used.has(r));
+        if (remaining.length) {
+            const grid = create("div", "menu-route-grid", routeList);
+            for (const record of remaining) createRouteButton(record, grid);
+        }
+        setRouteGroup(null);
     }
     // Resolve the URL fragment to a route, About panel or home. Unknown or malformed fragments
     // return to home.
@@ -976,7 +1250,7 @@
     title.textContent = config.site.title || "Route Guides"; document.title = title.textContent;
     if (config.site.logo) { logo.src = config.site.logo; logo.alt = config.site.logoAlt || ""; logo.hidden = false; }
     logo.addEventListener("error", () => logo.hidden = true);
-    initializeResources(); initializeNavigation();
+    initializeResources(); initializeNavigation(); initializeMenuThumbnails();
     toggle.addEventListener("click", () => showHome());
     byId("resources-open").addEventListener("click", () => setAbout(byId("resources-open").getAttribute("aria-expanded") !== "true"));
     play.addEventListener("click", event => {
@@ -995,10 +1269,14 @@
     play.addEventListener("blur", () => { playFocused = false; leavePlaybackHover(); });
     // Distinguish map gestures from controls and links. Only deliberate input on the map
     // interrupts automatic playback.
-    const onMap = event => !event.composedPath().some(node => node instanceof Element && node.matches("button, a, input, #explore-menu, #playback-controls"));
+    const onMap = (event, gesture = false) => !event.composedPath().some(node =>
+        node instanceof Element && node.matches(gesture
+            ? "button, a:not(.landmark-link), input, #explore-menu, #playback-controls"
+            : "button, a, input, #explore-menu, #playback-controls"));
+    // A swipe or wheel over a landmark still takes over; a tap/click opens its link.
     stage.addEventListener("click", event => { if (onMap(event) && mode === "auto") manual(); });
-    window.addEventListener("wheel", event => { if (mode === "auto" && onMap(event) && !event.ctrlKey && event.deltaY !== 0) manual(); }, { passive: true });
-    stage.addEventListener("touchmove", event => { if (mode === "auto" && onMap(event)) manual(); }, { passive: true });
+    window.addEventListener("wheel", event => { if (mode === "auto" && onMap(event, true) && !event.ctrlKey && event.deltaY !== 0) manual(); }, { passive: true });
+    stage.addEventListener("touchmove", event => { if (mode === "auto" && onMap(event, true)) manual(); }, { passive: true });
     window.addEventListener("keydown", event => {
         if (event.key === "Escape" && mode !== "home") { showHome(); return; }
         if (active && ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key) && !event.target.closest("button,a,input")) {
@@ -1016,7 +1294,10 @@
     }, { passive: true });
     // Keep progress aligned with scroll after resizing; handle direct links and changes to the
     // system motion preference.
-    window.addEventListener("resize", () => { if (active) syncScroll(); });
+    window.addEventListener("resize", () => {
+        if (active) syncScroll();
+        if (landmarkNoticeAnchor && landmarkNotice.classList.contains("is-visible")) placeLandmarkNotice(landmarkNoticeAnchor);
+    });
     window.addEventListener("hashchange", followHash);
     reducedMotionQuery.addEventListener?.("change", () => { if (active && reducedMotionQuery.matches) { stopFrame(); render(1); syncScroll(); } });
     history.scrollRestoration = "manual";

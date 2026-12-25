@@ -22,8 +22,21 @@ Use unique lowercase hyphenated IDs for maps, routes and elements. Avoid IDs alr
 | `introSummary` | Plain-text accessible menu description | Generic playback guidance if omitted |
 | `introMapId` | ID of the opening map | `"riverside"`; first map if omitted |
 | `resources` | Optional About text and links | See below |
+| `routeGroups` | Optional list of menu groups | See below |
 
 `site.resources` has `heading`, `navLabel` and `cards`. The default heading and button label are About this Guide. Each card has a nonempty `heading` (an internal label), optional `paragraphs` (plain-text strings) and optional `link` (one per card). The heading is not shown in the compact About text. A link needs `label` and `href`; optional `download: true` requests a browser download, and `newTab: true` opens a new tab. Use relative paths or HTTP(S) URLs. The first PDF link is promoted to the Explore footer; other links appear in About. If a paragraph contains the link label, that phrase becomes the hyperlink. Omit `resources` if you have no About text or downloads. Download behavior depends on the browser and server.
+
+### Optional grouped Explore menu
+
+Leave out `site.routeGroups` to show the original flat menu. To enable groups, add entries such as:
+
+```js
+"routeGroups": [
+  { "id": "saturday", "label": "SATURDAY", "location": "EASTBANK ESPLANADE" }
+]
+```
+
+Add `"groupId": "saturday"` to each route in that group. Groups appear in their defined order, with routes inside each group in the route-array order. A shared meeting time is derived from the routes' `meeting.time` fields; if times differ, each route displays its own. Use the optional short `location` summary for the common start point. Even single-route groups expand the same way. Only one group opens at a time, all groups start closed, and Explore returns to the collapsed menu. Routes without a matching group stay visible in a flat grid. No extra SVG thumbnail files are needed. Optionally set `"thumbnailReferenceRouteId": "saturday-4-mile"` on a group to show that route as a light-gray underlay in its other route thumbnails. It must refer to a route on the same map; it never affects the animated route, and explicit title icons stay unchanged.
 
 ## `maps` — background maps
 
@@ -42,6 +55,8 @@ For raster maps, use actual pixel dimensions. For SVG maps, use the correspondin
 
 A map's `legend` can contain `left`, `top` and `width` (CSS lengths, preferably percentages), and `items` (list of `{ "asset": "start-finish", "label": "Trailhead" }` entries). The `asset` must be a registered image name. Default placement is left 62.5%, top 68.2%, width 37.5%; the demo overrides these. Alternatively, use `image` (path to a pre-rendered legend) and `alt` (description); nonempty `items` take precedence. Omit the legend object if not needed.
 
+For an HTML legend, an optional `layout` object accepts CSS custom properties. For example, set `"--legend-border": "none"`, `"--legend-shadow": "none"` and `"--legend-font": "Arial, Helvetica, sans-serif"` for a minimal legend. Portland retains the shared original appearance and overrides placement only. Other supported keys are `--legend-background`, `--legend-radius`, `--legend-padding`, `--legend-gap`, `--legend-color`, `--legend-heading-size`, `--legend-heading-align`, `--legend-heading-spacing`, `--legend-heading-margin`, `--legend-label-size`, `--legend-label-weight`, `--legend-icon-size` and `--legend-entry-gap`. Omitted properties retain the shared CSS defaults; image legends use only the position and width.
+
 ## `assets` — reusable images
 
 An object keyed by image names. Each entry contains `image` (file path) and optionally `alt` (default description). For example:
@@ -55,6 +70,26 @@ An object keyed by image names. Each entry contains `image` (file path) and opti
 
 Names can be reused across routes and legends. They are not filenames or positions. Missing/unknown asset references produce warnings and are skipped; register the image before referencing it.
 
+### Optional links on markers and landmarks
+
+Add a `link` object to an asset once, and every route using that asset will inherit it:
+
+```js
+"footbridge": {
+  "image": "assets/landmarks/footbridge.svg",
+  "link": {
+    "url": "https://en.wikipedia.org/wiki/Footbridge",
+    "label": "Learn about footbridges"
+  }
+}
+```
+
+URLs must be absolute HTTP(S) links. The optional label describes the destination for keyboard and screen-reader users; it falls back to the element's description. Invalid URLs warn in the console and leave the artwork unlinked. Links open in a new tab, never interrupt autoplay on a tap/click, and only become interactive as the artwork becomes visible. Wheel or swipe over the artwork still takes over playback. There is no persistent link icon. On desktop, hover or keyboard focus reveals a custom caption near the upper-right edge of the artwork after a short delay, with an external-link icon inside it and the same styling as the playback/Explore notices. Touch-only devices show neither icon nor caption; tapping the artwork opens the destination immediately. The optional `caption` field in the link object overrides the visible caption without changing its accessible label. Set `"indicator": false` inside a link object to retain the plain native link without a hover caption. Map legends remain noninteractive.
+
+For different locations using the same artwork, register distinct asset names with the same `image` path, but different links. For example, Portland's `saturday-start` and `tuesday-start` use the same flag image. All Saturday routes share the same asset entry. No image copies or repeated URLs are needed. Google Maps coordinate links use `https://www.google.com/maps/search/?api=1&query=LATITUDE,LONGITUDE` (replace the placeholders with decimal coordinates). These link to pins, not the full animated route.
+
+If a particular occurrence needs a different destination, specify its own `link: { "url": "...", "label": "..." }` in the element object. Use `"link": false` there to suppress the inherited link. Otherwise omit the field to reuse the asset's link. Existing configurations without links remain valid.
+
 ## `routes` — routes in menu order
 
 The order of the objects in this list is the scroll and navigation order. Each route selects one map. The engine creates the corresponding chapter and visual scene.
@@ -63,6 +98,7 @@ The order of the objects in this list is the scroll and navigation order. Each r
 | --- | --- | --- |
 | `id` | **Required** unique route name and URL fragment | `"wednesday-riverside"` |
 | `mapId` | **Required** existing map ID | `"riverside"` |
+| `groupId` | Optional group ID from `site.routeGroups` | Omit for the flat menu |
 | `path` | **Required** aligned SVG file | `"assets/routes/wednesday-riverside/path.svg"` |
 | `navLabel` | Menu label and accessible route heading | `"WED\n3 miles\nRiverside Loop"`; falls back to ID |
 | `pathAlt` | Plain-text route description for SVG container | Falls back to navigation label or ID |
@@ -73,9 +109,9 @@ The order of the objects in this list is the scroll and navigation order. Each r
 | `draw` | Route drawing interval | `{ "start": 0.42, "end": 0.88 }` (default) |
 | `autoplayDuration` | Optional playback duration in seconds | `10` by default; positive number |
 
-The engine does not compute the route stroke color from `color`. Set the SVG's `stroke` separately. For accessibility, supply descriptive `navLabel`, meeting text and landmark `alt` values: these form the readable route text. The visual scene is hidden from assistive technology, so `pathAlt` alone is not a complete nonvisual route guide. Provide meaningful directions in accessible text (e.g. Resources) when needed.
+The engine does not compute the route stroke color from `color`. Set the SVG's `stroke` separately. For accessibility, supply descriptive `navLabel`, meeting text and landmark `alt` values: these form the readable route text. Noninteractive visual layers are hidden from assistive technology; visible landmark links are keyboard-accessible, so `pathAlt` alone is not a complete nonvisual route guide. Provide meaningful directions in accessible text (e.g. Resources) when needed.
 
-The menu uses the route array order without groups. Use `\n` in `navLabel` for separate lines; the three-line convention is schedule label, distance, route name. The engine appends the compact `meeting.time` to the first line (or below a single-line label). There is no need to repeat the time. The distance line uses the route color. Set the instruction above the route grid in the example’s `index.html`.
+The flat menu uses the route array order. In grouped menus the group order takes precedence. Use `\n` in `navLabel` for separate lines; the three-line convention is schedule label, distance, route name. The engine appends the compact `meeting.time` to the first line (or below a single-line label). There is no need to repeat the time. The distance line uses the route color. In a group with a shared meeting time, the standard three-line label drops its redundant day line. Route thumbnails share a padded square viewBox computed from the union of route geometry on the same map. This keeps each route at the same relative geographic scale and position, with a consistent stroke weight. Only the route for that button is drawn unless its group opts into a gray reference underlay. Different maps use independent frames. Set the instruction above the route grid in the example’s `index.html`.
 
 ### `title` — route title
 
@@ -116,8 +152,10 @@ Each element references an image registered in `assets`. For example:
 | `asset` | Registered image name |
 | `role` | Descriptive category stored as a data attribute, e.g. `start-marker`, `en-route-landmark`, `hangout-marker`; default `landmark`. Not a special animation mode. |
 | `alt` | Image/landmark description; falls back to asset alt or empty |
+| `link` | Optional destination override; omit to inherit the asset link, or set to `false` to disable it |
 | `position.left`, `top`, `width` | Required CSS values for position and width; use quoted percentages for responsive alignment |
-| `position.anchor` | `center` centers the image on its coordinates; `top-left` (or omission) uses its upper-left corner |
+| `position.anchor` | `center` centers the image; `top-left` (or omission) uses the upper-left corner; `bottom-center` pins the bottom middle to the coordinates |
+| `entrance` | Optional `"bounce"` with `bottom-center`; scales the artwork from 200% at the start of its fade, then gently settles over 1.2 seconds with a fixed pin tip |
 | `position.zIndex` | Optional integer layer order; default CSS value 6; larger values put the element above others in its scene |
 | `fade` | Optional timing object; default `{ "basis": "section", "start": 0, "end": 0.1 }` |
 
@@ -157,10 +195,10 @@ These values belong in `title.layout` or `meeting.layout` in a route. Names begi
 | Key(s) | What they change |
 | --- | --- |
 | `--meeting-top`, `--meeting-right`, `--meeting-left`, `--meeting-width` | Position and width; use `"auto"` for right if positioning from left instead |
-| `--meeting-align`, `--meeting-color` | Text alignment (`"right"`, `"left"`, `"center"`) and color |
+| `--meeting-align`, `--meeting-color`, `--meeting-location-color`, `--meeting-shadow` | Text alignment (`"right"`, `"left"`, `"center"`), color, optional location-specific color and CSS text shadow (or `"none"`) |
 | `--meeting-font`, `--meeting-font-size`, `--meeting-font-weight`, `--meeting-font-style` | General text typography |
 | `--meeting-line-height`, `--meeting-letter-spacing`, `--meeting-white-space` | Text spacing and wrapping |
-| `--meeting-day-font`, `--meeting-day-size`, `--meeting-day-weight`, `--meeting-day-style`, `--meeting-day-decoration` | Day line typography |
+| `--meeting-day-font`, `--meeting-day-size`, `--meeting-day-weight`, `--meeting-day-style`, `--meeting-day-decoration`, `--meeting-day-letter-spacing` | Day line typography |
 | `--meeting-time-margin-top`, `--meeting-time-size`, `--meeting-time-weight`, `--meeting-time-style` | Time line spacing and typography |
 | `--meeting-location-margin-top`, `--meeting-location-size`, `--meeting-location-weight`, `--meeting-location-style` | Location line spacing and typography |
 
@@ -169,3 +207,5 @@ Leave responsive `clamp(...)` values as copied unless you need to adjust typogra
 ## What is not a configuration setting?
 
 The shared CSS controls the manual scroll range, menu layout, typography and visual transitions. The shared JavaScript controls playback guidance and the default autoplay duration. The example HTML may override `--route-scroll-length` for manual scroll distance and contains the menu instruction. No category settings, introductory scroll chapters, route exit fades or scroll-based map transition settings are needed. Leave the core unchanged when creating a new guide unless you intentionally want to develop the engine.
+
+A pin entrance plays once per route selection or Replay, not on reverse scrolling or Pause/Play. The entrance starts with the configured fade rather than at the clickable-opacity threshold. The engine attempts to decode pin assets before playback. Reduced-motion preferences disable the bounce. Use an external SVG file with the pin tip at the bottom-center of its viewBox.

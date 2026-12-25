@@ -82,7 +82,7 @@ width =  40 / 800 × 100 = 5%
 }
 ```
 
-Woodland's trailhead is (135, 525) on a 1000 × 750 map, giving `left: "13.5%"` and `top: "70%"`. Notice that the vertical calculation uses the height, not the width. If `anchor` is `top-left`, the coordinates instead identify the image's upper-left corner. Image height follows its own aspect ratio. The legend is also positioned using percentages, but its coordinates refer to the top-left of the legend panel.
+Woodland's trailhead is (135, 525) on a 1000 × 750 map, giving `left: "13.5%"` and `top: "70%"`. Notice that the vertical calculation uses the height, not the width. If `anchor` is `top-left`, the coordinates instead identify the image's upper-left corner. Use `bottom-center` for a pin with its tip at the bottom-center of the SVG viewBox, so the tip identifies the exact map location. Image height follows its own aspect ratio. The legend is also positioned using percentages, but its coordinates refer to the top-left of the legend panel.
 
 If you cannot read coordinates from your drawing tool, estimate percentages and preview small changes. This is suitable for illustrations; verify the actual route geometry separately.
 

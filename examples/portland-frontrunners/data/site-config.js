@@ -4,12 +4,18 @@
 window.ROUTE_GUIDES_CONFIG = {
   // 01 | SITE: club identity, landing map and About/PDF resources.
   "site": {
-    "title": "Route Guides",
+    "title": "Portland Frontrunners Route Guides",
     "logo": "assets/site/pfr-logo.png",
     "logoAlt": "Portland Frontrunners Logo",
-    "introSummary": "Explore five Portland Frontrunners running routes. Select a route to start automatic playback, or scroll to explore manually.",
+    "introSummary": "All are welcome. Expand a meeting day and select a route to start automatic playback, or scroll to explore manually.",
     // Must match one maps[].id; selects the background on the landing menu.
     "introMapId": "portland-central",
+    // Optional grouped Explore menu. Each route below uses groupId to join a group.
+    // The common meeting time is automatically read from that group's routes.
+    "routeGroups": [
+      { "id": "saturday", "label": "SATURDAY", "location": "EASTBANK ESPLANADE", "thumbnailReferenceRouteId": "saturday-4-mile" },
+      { "id": "tuesday", "label": "TUESDAY", "location": "BATTLESHIP OREGON MEMORIAL" }
+    ],
     // Optional About cards and links. A PDF link can appear separately in the footer.
     "resources": {
       "heading": "About this Guide",
@@ -26,7 +32,7 @@ window.ROUTE_GUIDES_CONFIG = {
         {
           "heading": "About this Guide",
           "paragraphs": [
-            "Powered by the open-source Route Scrollytelling framework. Special thanks to the Portland Frontrunners, Water Avenue Coffee and Pine Street Market for permission to use their logos. Map imagery by Google Maps, styled with Snazzy Maps."
+            "Powered by the open-source Route Scrollytelling framework. Special thanks to Portland Frontrunners, Water Avenue Coffee and Pine Street Market for permission to use their logos. Map imagery by Google Maps, styled with Snazzy Maps."
           ],
           "link": {
             "label": "Route Scrollytelling",
@@ -49,8 +55,8 @@ window.ROUTE_GUIDES_CONFIG = {
 
 // Legend placement uses percentages of this map; items reference names from assets below.
 "legend": {
-  "left": "62.5%",
-  "top": "68.2%",
+  "left": "70%",
+  "top": "81%",
   "width": "28%",
   "items": [
     {
@@ -66,34 +72,98 @@ window.ROUTE_GUIDES_CONFIG = {
 
     }
   ],
-// 03 | ASSETS: reusable named image files. Changing a file here affects every reference to that asset.
-"assets": {
-  "start-finish": {
-    "image": "assets/markers/start-finish-flag.png"
-  },
-  "hangout": {
-    "image": "assets/markers/social-hangout-people.png"
-  },
+  // 03 | ASSETS: reusable artwork and optional links. One link per actual destination.
+  // Generic start/finish and hangout icons stay unlinked in the legend.
+  // The four location-specific entries reuse the same two marker images with different map pins.
+  "assets": {
+    "start-finish": {
+      "image": "assets/markers/start-finish-pin.svg"
+    },
+    "hangout": {
+      "image": "assets/markers/social-hangout-pin.svg"
+    },
+    "saturday-start": {
+      "image": "assets/markers/start-finish-pin.svg",
+      "link": {
+        "url": "https://www.google.com/maps/search/?api=1&query=45.514580,-122.667794",
+        "label": "Saturday start / finish in Google Maps",
+        "caption": "View meeting location"
+      }
+    },
+    "saturday-hangout": {
+      "image": "assets/markers/social-hangout-pin.svg",
+      "link": {
+        "url": "https://www.google.com/maps/search/?api=1&query=45.5152956,-122.6655476",
+        "label": "Saturday social hangout in Google Maps",
+        "caption": "View social hangout location"
+      }
+    },
+    "tuesday-start": {
+      "image": "assets/markers/start-finish-pin.svg",
+      "link": {
+        "url": "https://www.google.com/maps/search/?api=1&query=45.5203913,-122.6706965",
+        "label": "Tuesday start / finish in Google Maps",
+        "caption": "View meeting location"
+      }
+    },
+    "tuesday-hangout": {
+      "image": "assets/markers/social-hangout-pin.svg",
+      "link": {
+        "url": "https://www.google.com/maps/search/?api=1&query=45.5213258,-122.6723426",
+        "label": "Tuesday social hangout in Google Maps",
+        "caption": "View social hangout location"
+      }
+    },
     "vera-katz": {
-      "image": "assets/landmarks/vera-katz.png"
+      "image": "assets/landmarks/vera-katz.png",
+      "link": {
+        "url": "https://en.wikipedia.org/wiki/Eastbank_Esplanade",
+        "label": "About the Eastbank Esplanade"
+      }
     },
     "battleship": {
-      "image": "assets/landmarks/battleship.png"
+      "image": "assets/landmarks/battleship.png",
+      "link": {
+        "url": "https://www.legion.org/memorials/united-states/oregon/united-states-oregon-battleship-oregon",
+        "label": "About the Battleship Oregon Memorial"
+      }
     },
     "water-ave-coffee": {
-      "image": "assets/landmarks/water-ave-coffee.png"
+      "image": "assets/landmarks/water-ave-coffee.png",
+      "link": {
+        "url": "https://wateravenuecoffee.com/pages/about-us",
+        "label": "Water Avenue Coffee website",
+        "caption": "Visit Water Avenue Coffee"
+      }
     },
-"pine-street-market": {
-  "image": "assets/landmarks/pine-street-market.png"
-},
+    "pine-street-market": {
+      "image": "assets/landmarks/pine-street-market.png",
+      "link": {
+        "url": "https://www.pinestreetpdx.com",
+        "label": "Pine Street Market website",
+        "caption": "Visit Pine Street Market"
+      }
+    },
     "steel-bridge": {
-      "image": "assets/landmarks/steel.png"
+      "image": "assets/landmarks/steel.png",
+      "link": {
+        "url": "https://en.wikipedia.org/wiki/Steel_Bridge",
+        "label": "About the Steel Bridge"
+      }
     },
     "tilikum-bridge": {
-      "image": "assets/landmarks/tilikum.png"
+      "image": "assets/landmarks/tilikum.png",
+      "link": {
+        "url": "https://trimet.org/tilikum/",
+        "label": "About Tilikum Crossing"
+      }
     },
     "hawthorne-bridge": {
-      "image": "assets/landmarks/hawthorne.png"
+      "image": "assets/landmarks/hawthorne.png",
+      "link": {
+        "url": "https://multco.us/info/hawthorne-bridge",
+        "label": "About the Hawthorne Bridge"
+      }
     }
   },
   // 04 | ROUTES: independent route definitions in Explore menu order. Duplicate a complete route as a starting point, then give it and its elements unique IDs.
@@ -101,9 +171,10 @@ window.ROUTE_GUIDES_CONFIG = {
     {
       // ROUTE 1 | saturday-4-mile — independent map, text, path, positions and timing.
       "id": "saturday-4-mile",
+      "groupId": "saturday",
       "mapId": "portland-central",
-      "navLabel": "SAT\n4 miles\nSteel–Tilikum Loop",
-      "color": "#ff2600",
+      "navLabel": "SAT\n4 miles\nSteel to Tilikum Loop",
+      "color": "#FF2600",
       "path": "assets/routes/saturday-4-mile/path.svg",
       "pathAlt": "Saturday 4-mile running route",
       // Route heading, distance, thumbnail layout and fade.
@@ -120,7 +191,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--title-width": "41%",
           "--title-height": "24%",
           "--title-justify": "flex-end",
-          "--title-color": "#ff2600",
+          "--title-color": "#FF2600",
           "--title-glow-rgb": "255, 38, 0",
           "--icon-margin-right": "10",
           "--icon-margin-bottom": "-20",
@@ -132,8 +203,21 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "SATURDAYS",
-        "time": "Year-Round — 9:00 am",
+        "time": "Year-round · 9:00 AM",
         "locationHtml": "Meet at the Eastbank<br/>\n                                Esplanade (the end of<br/>\n                                SE Salmon Street)",
+        "layout": {
+          "--meeting-top": "57%",
+          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
+          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-color": "#24342C",
+          "--meeting-location-color": "#46534C",
+          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
+          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-day-decoration": "none",
+          "--meeting-time-style": "normal",
+          "--meeting-time-weight": "500",
+          "--meeting-line-height": "1.15"
+        },
         "fade": {
           "start": 0.2,
           "end": 0.28
@@ -153,7 +237,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "alt": "Vera Katz Eastbank Esplanade meeting point",
           "position": {
             "left": "28.1%",
-            "top": "46.6%",
+            "top": "44.7%",
             "width": "20%",
             "anchor": "top-left"
           },
@@ -166,15 +250,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "saturday-4-mile-start",
-          "asset": "start-finish",
+          "asset": "saturday-start",
           "role": "start-marker",
           "alt": "Saturday 4-mile route starting point",
+          "entrance": "bounce",
           "position": {
-            "left": "40.5%",
-            "top": "56%",
-            "width": "6.5%",
-            "anchor": "center",
-            "zIndex": 7
+            "left": "40.66%",
+            "top": "56.68%",
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -219,14 +304,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "saturday-4-mile-hangout-marker",
-          "asset": "hangout",
+          "asset": "saturday-hangout",
           "role": "hangout-marker",
           "alt": "Portland Frontrunners post-run hangout",
+          "entrance": "bounce",
           "position": {
             "left": "51.5%",
-            "top": "51.5%",
-            "width": "5%",
-            "anchor": "center"
+            "top": "52.7%",
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -242,7 +329,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "position": {
             "left": "68%",
             "top": "48.4%",
-            "width": "37%",
+            "width": "24%",
             "anchor": "center"
           },
           "fade": {
@@ -256,23 +343,24 @@ window.ROUTE_GUIDES_CONFIG = {
     {
       // ROUTE 2 | saturday-2-5-mile-tilikum — independent map, text, path, positions and timing.
       "id": "saturday-2-5-mile-tilikum",
+      "groupId": "saturday",
       "mapId": "portland-central",
-      "navLabel": "SAT\n2.5 miles\nHawthorne–Tilikum Loop",
-      "color": "#942192",
+      "navLabel": "SAT\n2 ½ miles\nHawthorne to Tilikum Loop",
+      "color": "#FF2600",
       "path": "assets/routes/saturday-2-5-mile-tilikum/path.svg",
       "pathAlt": "Saturday 2.5-mile Hawthorne–Tilikum running route",
       // Route heading, distance, thumbnail layout and fade.
       "title": {
         "headingHtml": "Hawthorne Bridge<br/>\n                                    to Tilikum Crossing",
-        "distanceHtml": "2.5-MILES SHORT LOOP",
+        "distanceHtml": "2 ½-MILE SHORT LOOP",
         "fade": {
           "start": 0,
           "end": 0.1
         },
         "layout": {
           "--title-top": "10%",
-          "--title-color": "#942192",
-          "--title-glow-rgb": "148, 33, 146",
+          "--title-color": "#FF2600",
+          "--title-glow-rgb": "255, 38, 0",
           "--icon-margin-right": "35",
           "--icon-margin-bottom": "5",
           "--svg-left": "10",
@@ -283,8 +371,21 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "SATURDAYS",
-        "time": "Year-Round — 9:00 am",
+        "time": "Year-round · 9:00 AM",
         "locationHtml": "Meet at the Eastbank<br/>\n                                Esplanade (the end of<br/>\n                                SE Salmon Street)",
+        "layout": {
+          "--meeting-top": "57%",
+          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
+          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-color": "#24342C",
+          "--meeting-location-color": "#46534C",
+          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
+          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-day-decoration": "none",
+          "--meeting-time-style": "normal",
+          "--meeting-time-weight": "500",
+          "--meeting-line-height": "1.15"
+        },
         "fade": {
           "start": 0.2,
           "end": 0.28
@@ -304,9 +405,10 @@ window.ROUTE_GUIDES_CONFIG = {
           "alt": "Vera Katz Eastbank Esplanade",
           "position": {
             "left": "28.1%",
-            "top": "46.6%",
+            "top": "44.7%",
             "width": "20%",
-            "anchor": "top-left"
+            "anchor": "top-left",
+            "zIndex": 7
           },
           "fade": {
             // Section-relative: 0 = route begins, 1 = route ends. Useful for start and post-run markers.
@@ -317,15 +419,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "saturday-2-5-mile-tilikum-start",
-          "asset": "start-finish",
+          "asset": "saturday-start",
           "role": "start-marker",
           "alt": "Saturday starting point",
+          "entrance": "bounce",
           "position": {
-            "left": "41.5%",
-            "top": "56%",
-            "width": "6.5%",
-            "anchor": "center",
-            "zIndex": 7
+            "left": "41.55%",
+            "top": "57.30%",
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -371,14 +474,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "saturday-2-5-mile-tilikum-hangout-marker",
-          "asset": "hangout",
+          "asset": "saturday-hangout",
           "role": "hangout-marker",
           "alt": "Saturday post-run hangout",
+          "entrance": "bounce",
           "position": {
             "left": "51.5%",
-            "top": "51.5%",
-            "width": "5%",
-            "anchor": "center"
+            "top": "52.7%",
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -394,7 +499,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "position": {
             "left": "68%",
             "top": "48.4%",
-            "width": "37%",
+            "width": "24%",
             "anchor": "center"
           },
           "fade": {
@@ -408,9 +513,10 @@ window.ROUTE_GUIDES_CONFIG = {
     {
       // ROUTE 3 | saturday-5-6-mile — independent map, text, path, positions and timing.
       "id": "saturday-5-6-mile",
+      "groupId": "saturday",
       "mapId": "portland-central",
-      "navLabel": "SAT\n5–6 miles\nSteel–Tilikum Loop",
-      "color": "#017100",
+      "navLabel": "SAT\n5 or 6 miles\nSteel to Tilikum Loop",
+      "color": "#FF2600",
       "path": "assets/routes/saturday-5-6-mile/path.svg",
       "pathAlt": "Saturday 5–6-mile Steel–Tilikum running route",
       // Route heading, distance, thumbnail layout and fade.
@@ -423,8 +529,8 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         "layout": {
           "--title-top": "10%",
-          "--title-color": "#017100",
-          "--title-glow-rgb": "1, 113, 0",
+          "--title-color": "#FF2600",
+          "--title-glow-rgb": "255, 38, 0",
           "--icon-margin-right": "20",
           "--icon-margin-bottom": "10",
           "--svg-left": "3",
@@ -435,8 +541,21 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "SATURDAYS",
-        "time": "Year-Round — 9:00 am",
+        "time": "Year-round · 9:00 AM",
         "locationHtml": "Meet at the Eastbank<br/>\n                                Esplanade (the end of<br/>\n                                SE Salmon Street)",
+        "layout": {
+          "--meeting-top": "57%",
+          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
+          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-color": "#24342C",
+          "--meeting-location-color": "#46534C",
+          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
+          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-day-decoration": "none",
+          "--meeting-time-style": "normal",
+          "--meeting-time-weight": "500",
+          "--meeting-line-height": "1.15"
+        },
         "fade": {
           "start": 0.2,
           "end": 0.28
@@ -456,7 +575,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "alt": "Vera Katz Eastbank Esplanade",
           "position": {
             "left": "28.1%",
-            "top": "46.6%",
+            "top": "44.7%",
             "width": "20%",
             "anchor": "top-left"
           },
@@ -469,15 +588,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "saturday-5-6-mile-start",
-          "asset": "start-finish",
+          "asset": "saturday-start",
           "role": "start-marker",
           "alt": "Saturday starting point",
+          "entrance": "bounce",
           "position": {
-            "left": "41.5%",
-            "top": "56%",
-            "width": "6.5%",
-            "anchor": "center",
-            "zIndex": 7
+            "left": "41.43%",
+            "top": "56.75%",
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -522,14 +642,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "saturday-5-6-mile-hangout-marker",
-          "asset": "hangout",
+          "asset": "saturday-hangout",
           "role": "hangout-marker",
           "alt": "Post-run hangout",
+          "entrance": "bounce",
           "position": {
             "left": "51.5%",
-            "top": "51.5%",
-            "width": "5%",
-            "anchor": "center"
+            "top": "52.7%",
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -545,7 +667,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "position": {
             "left": "68%",
             "top": "48.4%",
-            "width": "37%",
+            "width": "24%",
             "anchor": "center"
           },
           "fade": {
@@ -559,23 +681,24 @@ window.ROUTE_GUIDES_CONFIG = {
     {
       // ROUTE 4 | saturday-2-5-mile-steel — independent map, text, path, positions and timing.
       "id": "saturday-2-5-mile-steel",
+      "groupId": "saturday",
       "mapId": "portland-central",
-      "navLabel": "SAT\n2.5 miles\nHawthorne–Steel Loop",
-      "color": "#942192",
+      "navLabel": "SAT\n2 ½ miles\nHawthorne to Steel Loop",
+      "color": "#FF2600",
       "path": "assets/routes/saturday-2-5-mile-steel/path.svg",
       "pathAlt": "Saturday 2.5-mile Hawthorne–Steel running route",
       // Route heading, distance, thumbnail layout and fade.
       "title": {
         "headingHtml": "Hawthorne Bridge<br/>\n                                    to Steel Bridge",
-        "distanceHtml": "2.5-MILES SHORT LOOP",
+        "distanceHtml": "2 ½-MILE SHORT LOOP",
         "fade": {
           "start": 0,
           "end": 0.1
         },
         "layout": {
           "--title-top": "10%",
-          "--title-color": "#942192",
-          "--title-glow-rgb": "148, 33, 146",
+          "--title-color": "#FF2600",
+          "--title-glow-rgb": "255, 38, 0",
           "--icon-margin-right": "35",
           "--icon-margin-bottom": "10",
           "--svg-left": "-1",
@@ -586,8 +709,21 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "SATURDAYS",
-        "time": "Year-Round — 9:00 am",
+        "time": "Year-round · 9:00 AM",
         "locationHtml": "Meet at the Eastbank<br/>\n                                Esplanade (the end of<br/>\n                                SE Salmon Street)",
+        "layout": {
+          "--meeting-top": "57%",
+          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
+          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-color": "#24342C",
+          "--meeting-location-color": "#46534C",
+          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
+          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-day-decoration": "none",
+          "--meeting-time-style": "normal",
+          "--meeting-time-weight": "500",
+          "--meeting-line-height": "1.15"
+        },
         "fade": {
           "start": 0.2,
           "end": 0.28
@@ -607,9 +743,10 @@ window.ROUTE_GUIDES_CONFIG = {
           "alt": "Vera Katz Eastbank Esplanade",
           "position": {
             "left": "28.1%",
-            "top": "46.6%",
+            "top": "44.7%",
             "width": "20%",
-            "anchor": "top-left"
+            "anchor": "top-left",
+            "zIndex": 7
           },
           "fade": {
             // Section-relative: 0 = route begins, 1 = route ends. Useful for start and post-run markers.
@@ -620,15 +757,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "saturday-2-5-mile-steel-start",
-          "asset": "start-finish",
+          "asset": "saturday-start",
           "role": "start-marker",
           "alt": "Saturday starting point",
+          "entrance": "bounce",
           "position": {
-            "left": "41.5%",
-            "top": "56%",
-            "width": "6.5%",
-            "anchor": "center",
-            "zIndex": 7
+            "left": "40.39%",
+            "top": "56.67%",
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -674,14 +812,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "saturday-2-5-mile-steel-hangout-marker",
-          "asset": "hangout",
+          "asset": "saturday-hangout",
           "role": "hangout-marker",
           "alt": "Post-run hangout",
+          "entrance": "bounce",
           "position": {
             "left": "51.5%",
-            "top": "51.5%",
-            "width": "5%",
-            "anchor": "center"
+            "top": "52.7%",
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -697,7 +837,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "position": {
             "left": "68%",
             "top": "48.4%",
-            "width": "37%",
+            "width": "24%",
             "anchor": "center"
           },
           "fade": {
@@ -711,9 +851,10 @@ window.ROUTE_GUIDES_CONFIG = {
     {
       // ROUTE 5 | tuesday-4-mile — independent map, text, path, positions and timing.
       "id": "tuesday-4-mile",
+      "groupId": "tuesday",
       "mapId": "portland-central",
-      "navLabel": "TUE\n4 miles\nSteel–Tilikum Loop",
-      "color": "#ff2600",
+      "navLabel": "TUE\n4 miles\nSteel to Tilikum Loop",
+      "color": "#FF2600",
       "path": "assets/routes/tuesday-4-mile/path.svg",
       "pathAlt": "Tuesday 4-mile running route",
       // Route heading, distance, thumbnail layout and fade.
@@ -729,7 +870,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--title-width": "41%",
           "--title-height": "24%",
           "--title-justify": "flex-end",
-          "--title-color": "#ff2600",
+          "--title-color": "#FF2600",
           "--title-glow-rgb": "255, 38, 0",
           "--icon-margin-right": "10",
           "--icon-margin-bottom": "-20",
@@ -741,8 +882,21 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "TUESDAYS",
-        "time": "Fall to Spring — 6:00 pm",
+        "time": "Fall to Spring · 6:00 PM",
         "locationHtml": "Meet at the Battleship<br/>\n                                Oregon Memorial (the end<br/>\n                                of SW Pine Street)",
+        "layout": {
+          "--meeting-top": "57%",
+          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
+          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-color": "#24342C",
+          "--meeting-location-color": "#46534C",
+          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
+          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-day-decoration": "none",
+          "--meeting-time-style": "normal",
+          "--meeting-time-weight": "500",
+          "--meeting-line-height": "1.15"
+        },
         "fade": {
           "start": 0.2,
           "end": 0.28
@@ -775,15 +929,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "tuesday-4-mile-start",
-          "asset": "start-finish",
+          "asset": "tuesday-start",
           "role": "start-marker",
           "alt": "Tuesday starting point",
+          "entrance": "bounce",
           "position": {
-            "left": "32.5%",
-            "top": "33.9%",
-            "width": "6.5%",
-            "anchor": "center",
-            "zIndex": 7
+            "left": "31.2%",
+            "top": "32.5%",
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -828,15 +983,16 @@ window.ROUTE_GUIDES_CONFIG = {
         },
         {
           "id": "tuesday-4-mile-hangout-marker",
-          "asset": "hangout",
+          "asset": "tuesday-hangout",
           "role": "hangout-marker",
           "alt": "Tuesday social hangout location",
+          "entrance": "bounce",
           "position": {
             "left": "24.5%",
             "top": "31.9%",
-            "width": "5%",
-            "anchor": "center",
-            "zIndex": 7
+            "width": "5.5%",
+            "anchor": "bottom-center",
+            "zIndex": 8
           },
           "fade": {
             "basis": "section",
@@ -851,8 +1007,8 @@ window.ROUTE_GUIDES_CONFIG = {
 "alt": "Pine Street Market, Tuesday post-run social hangout",
           "position": {
             "left": "20.5%",
-            "top": "23.9%",
-            "width": "20%",
+            "top": "22.9%",
+            "width": "17%",
             "anchor": "center"
           },
           "fade": {

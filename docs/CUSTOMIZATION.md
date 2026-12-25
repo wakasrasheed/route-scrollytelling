@@ -256,6 +256,9 @@ In a route's `elements` list, find the start marker and change its `position`. T
 
 To add a landmark, put its image in `assets/landmarks/`, register a new name in the `assets` group, then copy an existing landmark object from the full demo's `elements` list. Give it a unique `id`, set `asset` to the registered name, describe it in `alt`, and adjust its position. Keep the copied fade settings initially. To omit landmarks, use `"elements": []` or keep just the start marker. Update `map.legend.items` to describe only the markers you actually use. The legend's `asset` names must exist in `assets`.
 
+**Optional:** make a landmark clickable by adding a `link` to its asset entry (see [marker and landmark links](CONFIGURATION.md#optional-links-on-markers-and-landmarks)). For map pins at different locations, give each location a distinct asset name, reusing the same image path. Leave route positions and timing independent. For new pin artwork, use the `bottom-center` anchor and optional `"entrance": "bounce"`. To organize routes into expandable day groups, follow the [optional grouped menu](CONFIGURATION.md#optional-grouped-explore-menu) example. The fictional demo links only to general information, not real meeting locations.
+
+
 ### 9. Update About this Guide and downloads
 
 Find `site.resources.cards`. Each card has a heading, a list of paragraphs, and optionally one link. Replace the fictional demo information with your own contact information, useful links, map credits and any route-guide download you have permission to share.
