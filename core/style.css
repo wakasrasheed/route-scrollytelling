@@ -582,6 +582,17 @@ body:not(.route-active) .story-sections {
     color: #42534d;
 }
 .landing-kicker.has-instruction { margin-bottom: 5px; }
+/* Static, optional welcome colors. Keep the same text readable over the map. */
+.landing-welcome-colors {
+    font-weight: 700;
+}
+.landing-description {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #344e42;
+    max-width: 540px;
+    margin: 0 auto 5px;
+}
 .landing-instruction {
     font-size: 12px;
     line-height: 1.3;

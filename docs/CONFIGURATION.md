@@ -20,11 +20,16 @@ Use unique lowercase hyphenated IDs for maps, routes and elements. Avoid IDs alr
 | `logo` | Optional logo image path | `"assets/site/logo.svg"`; empty or omitted hides it |
 | `logoAlt` | Plain-text logo alternative | Empty by default |
 | `introSummary` | Plain-text accessible menu description | Generic playback guidance if omitted |
+| `landing` | Optional visible welcome, description, instruction and static welcome colors | See below |
 | `introMapId` | ID of the opening map | `"riverside"`; first map if omitted |
 | `resources` | Optional About text and links | See below |
 | `routeGroups` | Optional list of menu groups | See below |
 
 `site.resources` has `heading`, `navLabel` and `cards`. The default heading and button label are About this Guide. Each card has a nonempty `heading` (an internal label), optional `paragraphs` (plain-text strings) and optional `link` (one per card). The heading is not shown in the compact About text. A link needs `label` and `href`; optional `download: true` requests a browser download, and `newTab: true` opens a new tab. Use relative paths or HTTP(S) URLs. The first PDF link is promoted to the Explore footer; other links appear in About. If a paragraph contains the link label, that phrase becomes the hyperlink. Omit `resources` if you have no About text or downloads. Download behavior depends on the browser and server.
+
+### Optional visible landing copy
+
+`site.landing` can supply plain-text `welcome`, `description` and `instruction`. Empty strings hide their lines; omitted settings preserve the example HTML. An optional `welcomeColors` array of six-digit hex colors cycles through non-space characters in the welcome text. Leave it out for a plain, single-color heading. The colors are static and do not affect screen-reader text. Configure these only if desired; no changes to the core are required.
 
 ### Optional grouped Explore menu
 
@@ -119,7 +124,7 @@ The flat menu uses the route array order. In grouped menus the group order takes
 
 ### `meeting` — meeting details
 
-`day`, `time` and `locationHtml` supply the three visible text lines. Day and time are plain text; location supports trusted local HTML and `<br/>`. Alternatively, set plain-text `place` (meeting place heading), optional `placeLabel` (e.g. "Meet at"), and optional `detail` (street or extra directions). When a nonempty `place` is set, the structured format replaces `locationHtml`; omitted fields are not rendered. Keep the season and time together in `time` (e.g. "Year-round · 9:00 AM"), or provide only a time. The visual schedule and place label use uppercase styling while accessible text retains the configured case. `fade` defaults to `{ "start": 0.2, "end": 0.28 }`. `layout` is optional. Omit the entire meeting object if not relevant.
+`day`, `time` and `locationHtml` supply the three visible text lines. Day and time are plain text; location supports trusted local HTML and `<br/>`. Alternatively, set plain-text `place` (meeting place heading), optional `placeLabel` (e.g. "Meet at"), and optional `detail` (street or extra directions). When a nonempty `place` is set, the structured format replaces `locationHtml`; omitted fields are not rendered. Keep the season and time together in `time` (e.g. "Year-round · 9:00 AM"), or provide only a time. Optionally set `timeInHeading: true` to combine `day` and `time` with a middle dot; use a separate optional `season` field for the supporting line. The same `time` continues to supply the menu schedule. The visual schedule and place label use uppercase styling while accessible text retains the configured case. `fade` defaults to `{ "start": 0.2, "end": 0.28 }`. `layout` is optional. Omit the entire meeting object if not relevant.
 
 ### `elements` — markers and landmarks
 

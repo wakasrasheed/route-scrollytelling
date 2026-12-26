@@ -7,7 +7,14 @@ window.ROUTE_GUIDES_CONFIG = {
     "title": "Portland Frontrunners Route Guides",
     "logo": "assets/site/pfr-logo.png",
     "logoAlt": "Portland Frontrunners Logo",
-    "introSummary": "All are welcome. Expand a meeting day and select a route to start automatic playback, or scroll to explore manually.",
+    "introSummary": "All are welcome! Explore our walking and running routes, meeting points and social hangouts. Choose a day and select a route to watch it unfold, or scroll to explore manually.",
+    // Optional visible landing copy. Omit colors to use the default single text color.
+    "landing": {
+      "welcome": "ALL ARE WELCOME!",
+      "welcomeColors": ["#BE303B", "#A94B10", "#856400", "#287B47", "#275EAA", "#773DA0"],
+      "description": "Explore our walking and running routes, meeting points and social hangouts.",
+      "instruction": "Choose a day and select a route to watch it unfold."
+    },
     // Must match one maps[].id; selects the background on the landing menu.
     "introMapId": "portland-central",
     // Optional grouped Explore menu. Each route below uses groupId to join a group.
@@ -203,7 +210,9 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "Saturdays",
-        "time": "Year-round · 9:00 AM",
+        "time": "9:00 AM",
+        "season": "Year-round",
+        "timeInHeading": true,
         "placeLabel": "Meet at",
         "place": "Eastbank Esplanade",
         "detail": "End of SE Salmon Street",
@@ -211,7 +220,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--meeting-top": "57%",
           "--meeting-width": "43%",
           "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
-          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-day-size": "clamp(0.65rem, calc(18 * var(--map-unit)), 1.25rem)",
           "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
           "--meeting-glow-rgb": "36, 52, 44",
@@ -376,7 +385,9 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "Saturdays",
-        "time": "Year-round · 9:00 AM",
+        "time": "9:00 AM",
+        "season": "Year-round",
+        "timeInHeading": true,
         "placeLabel": "Meet at",
         "place": "Eastbank Esplanade",
         "detail": "End of SE Salmon Street",
@@ -384,7 +395,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--meeting-top": "57%",
           "--meeting-width": "43%",
           "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
-          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-day-size": "clamp(0.65rem, calc(18 * var(--map-unit)), 1.25rem)",
           "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
           "--meeting-glow-rgb": "36, 52, 44",
@@ -551,7 +562,9 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "Saturdays",
-        "time": "Year-round · 9:00 AM",
+        "time": "9:00 AM",
+        "season": "Year-round",
+        "timeInHeading": true,
         "placeLabel": "Meet at",
         "place": "Eastbank Esplanade",
         "detail": "End of SE Salmon Street",
@@ -559,7 +572,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--meeting-top": "57%",
           "--meeting-width": "43%",
           "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
-          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-day-size": "clamp(0.65rem, calc(18 * var(--map-unit)), 1.25rem)",
           "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
           "--meeting-glow-rgb": "36, 52, 44",
@@ -724,7 +737,9 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "Saturdays",
-        "time": "Year-round · 9:00 AM",
+        "time": "9:00 AM",
+        "season": "Year-round",
+        "timeInHeading": true,
         "placeLabel": "Meet at",
         "place": "Eastbank Esplanade",
         "detail": "End of SE Salmon Street",
@@ -732,7 +747,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--meeting-top": "57%",
           "--meeting-width": "43%",
           "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
-          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-day-size": "clamp(0.65rem, calc(18 * var(--map-unit)), 1.25rem)",
           "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
           "--meeting-glow-rgb": "36, 52, 44",
@@ -902,7 +917,9 @@ window.ROUTE_GUIDES_CONFIG = {
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
         "day": "Tuesdays",
-        "time": "Fall to Spring · 6:00 PM",
+        "time": "6:00 PM",
+        "season": "Fall to Spring",
+        "timeInHeading": true,
         "placeLabel": "Meet at",
         "place": "Battleship Oregon Memorial",
         "detail": "End of SW Pine Street",
@@ -910,7 +927,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "--meeting-top": "57%",
           "--meeting-width": "43%",
           "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
-          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-day-size": "clamp(0.65rem, calc(18 * var(--map-unit)), 1.25rem)",
           "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
           "--meeting-glow-rgb": "36, 52, 44",

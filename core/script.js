@@ -524,7 +524,7 @@
             const locationText = structured
                 ? [info.placeLabel, info.place].filter(Boolean).join(" ")
                 : textFromHtml(info.locationHtml);
-            const meetingText = [info.day, info.time, locationText,
+            const meetingText = [info.day, info.time, info.season, locationText,
                 structured ? info.detail : ""].filter(Boolean).join(". ");
             if (meetingText) {
                 const description = create("p", "sr-only", section, meetingText);
@@ -598,8 +598,13 @@
             const content = create("div", "meeting-text-content", meeting);
             const structured = typeof info.place === "string" && info.place.trim();
             if (structured) content.classList.add("is-structured");
-            if (info.day) create("div", "meeting-day", content, info.day);
-            if (info.time) create("div", "meeting-time", content, info.time);
+            // Optional day + time heading, with season on its own line.
+            // Keep meeting.time as the single source of the menu's schedule.
+            const dayTime = info.timeInHeading === true;
+            const heading = dayTime ? [info.day, info.time].filter(Boolean).join(" · ") : info.day;
+            if (heading) create("div", "meeting-day", content, heading);
+            if (!dayTime && info.time) create("div", "meeting-time", content, info.time);
+            if (info.season) create("div", "meeting-time meeting-season", content, info.season);
             if (structured) {
                 const location = create("div", "meeting-place-group", content);
                 if (info.placeLabel) create("div", "meeting-place-label", location, info.placeLabel);
@@ -1282,6 +1287,52 @@
         else if (id === "resources") showResources(false);
         else showHome(false, false);
     }
+    // Optional visible landing copy. Existing example HTML remains the fallback
+    // when no setting is supplied. Color is decorative; screen readers receive
+    // the unbroken heading, not separately announced characters.
+    function initializeLandingCopy() {
+        const copy = config.site.landing;
+        if (!copy || typeof copy !== "object") return;
+        function setLine(key, className) {
+            if (typeof copy[key] !== "string") return null;
+            let line = menu.querySelector("." + className);
+            if (!line) {
+                line = document.createElement("p");
+                line.className = className;
+                const before = className === "landing-kicker"
+                    ? menu.querySelector(".landing-description, .landing-instruction, #explore-route-list")
+                    : className === "landing-description"
+                        ? menu.querySelector(".landing-instruction, #explore-route-list")
+                        : routeList;
+                before.before(line);
+            }
+            line.textContent = copy[key];
+            line.hidden = !copy[key].trim();
+            return line;
+        }
+        const welcome = setLine("welcome", "landing-kicker");
+        setLine("description", "landing-description");
+        setLine("instruction", "landing-instruction");
+        if (!welcome || welcome.hidden) return;
+        const colors = Array.isArray(copy.welcomeColors)
+            ? copy.welcomeColors.filter(c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c))
+            : [];
+        welcome.classList.toggle("has-instruction",
+            !!menu.querySelector(".landing-description:not([hidden]), .landing-instruction:not([hidden])"));
+        if (!colors.length) return;
+        welcome.replaceChildren();
+        create("span", "sr-only", welcome, copy.welcome);
+        const visual = create("span", "landing-welcome-colors", welcome);
+        visual.setAttribute("aria-hidden", "true");
+        let index = 0;
+        for (const character of Array.from(copy.welcome)) {
+            if (/\s/u.test(character)) visual.append(document.createTextNode(character));
+            else {
+                const letter = create("span", "", visual, character);
+                letter.style.color = colors[index++ % colors.length];
+            }
+        }
+    }
     // 10 | Bootstrap: create maps first, then routes, then the landing menu and input listeners.
     // SVG loading continues asynchronously.
     for (const map of config.maps) createMap(map);
@@ -1292,7 +1343,7 @@
     title.textContent = config.site.title || "Route Guides"; document.title = title.textContent;
     if (config.site.logo) { logo.src = config.site.logo; logo.alt = config.site.logoAlt || ""; logo.hidden = false; }
     logo.addEventListener("error", () => logo.hidden = true);
-    initializeResources(); initializeNavigation(); initializeMenuThumbnails();
+    initializeLandingCopy(); initializeResources(); initializeNavigation(); initializeMenuThumbnails();
     toggle.addEventListener("click", () => showHome());
     byId("resources-open").addEventListener("click", () => setAbout(byId("resources-open").getAttribute("aria-expanded") !== "true"));
     play.addEventListener("click", event => {
