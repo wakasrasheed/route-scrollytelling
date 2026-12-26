@@ -5,6 +5,7 @@ Open the repository root in VS Code and launch `examples/generic-demo/index.html
 ## Both examples
 
 - [ ] Opening map and Explore menu fade in; branding, route icons and compact schedules are correct.
+- [ ] Explore and playback buttons and captions stay aligned to the active map corners when the viewport resizes, rotates or switches maps; About this Guide underlines only the label.
 - [ ] Every route starts automatic playback when selected, with the configured map, legend and route details.
 - [ ] Pause, map click/tap and scroll/swipe each enable manual exploration and show the correct temporary guidance.
 - [ ] Play resumes from the current position with one click/tap; repeat the transition several times.

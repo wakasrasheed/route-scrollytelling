@@ -382,9 +382,10 @@ body {
     white-space: var(--meeting-white-space, normal);
     color: var(--meeting-color, #2361bf);
     text-align: var(--meeting-align, right);
-    text-shadow: var(--meeting-shadow, 0 0 4px rgba(30, 90, 255, 0.45),
-        0 0 10px rgba(30, 90, 255, 0.30),
-        0 0 18px rgba(30, 90, 255, 0.15));
+    /* Match route-title glow radii and opacity; color can be configured independently. */
+    text-shadow: var(--meeting-shadow, 0 0 4px rgba(var(--meeting-glow-rgb, 30, 90, 255), 0.45),
+        0 0 10px rgba(var(--meeting-glow-rgb, 30, 90, 255), 0.30),
+        0 0 18px rgba(var(--meeting-glow-rgb, 30, 90, 255), 0.15));
 }
 
 .meeting-text-content .meeting-day {
@@ -411,6 +412,32 @@ body {
     color: var(--meeting-location-color, inherit);
 }
 
+/* Optional structured meeting block. No season, label or street detail is required;
+   the older locationHtml format retains its existing layout. */
+.meeting-text-content.is-structured .meeting-time {
+    text-transform: var(--meeting-time-transform, uppercase);
+    letter-spacing: var(--meeting-time-letter-spacing, 0.06em);
+}
+.meeting-text-content.is-structured .meeting-place-group {
+    margin-top: var(--meeting-place-gap, calc(9 * var(--map-unit)));
+}
+.meeting-text-content.is-structured .meeting-place-label {
+    font-family: var(--meeting-font, var(--font-ui));
+    font-size: var(--meeting-place-label-size, clamp(0.55rem, calc(11 * var(--map-unit)), 0.8rem));
+    text-transform: var(--meeting-place-label-transform, uppercase);
+    letter-spacing: var(--meeting-place-label-letter-spacing, 0.10em);
+    margin-bottom: calc(2 * var(--map-unit));
+}
+.meeting-text-content.is-structured .meeting-place {
+    font-family: var(--meeting-place-font, var(--font-display));
+    font-weight: var(--meeting-place-weight, 700);
+    font-size: var(--meeting-place-size, clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem));
+    line-height: 1.08;
+}
+.meeting-text-content.is-structured .meeting-detail {
+    font-size: var(--meeting-detail-size, inherit);
+    margin-top: calc(3 * var(--map-unit));
+}
 /* About content: unboxed text with inline resource links. */
 
 .resources-card {
@@ -634,6 +661,13 @@ body:not(.route-active) .story-sections {
     text-underline-offset: 4px;
 }
 
+#resources-open {
+    text-decoration: none;
+}
+#resources-open .about-label {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
 #resources-open .about-caret {
     display: inline-block;
     width: 0;
@@ -663,15 +697,15 @@ body:not(.route-active) .story-sections {
 .explorer-home {
     position: absolute;
     z-index: 25;
-    top: max(10px,env(safe-area-inset-top));
-    left: max(10px,env(safe-area-inset-left));
+    top: max(calc(var(--controls-map-top, 0px) + 10px), env(safe-area-inset-top));
+    left: max(calc(var(--controls-map-left, 0px) + 10px), env(safe-area-inset-left));
 }
 
 .playback-controls {
     position: absolute;
     z-index: 26;
-    top: max(10px,env(safe-area-inset-top));
-    right: max(10px,env(safe-area-inset-right));
+    top: max(calc(var(--controls-map-top, 0px) + 10px), env(safe-area-inset-top));
+    right: max(calc(var(--controls-map-right, 0px) + 10px), env(safe-area-inset-right));
 }
 
 #play-toggle {
@@ -881,8 +915,8 @@ body:not(.route-active) .story-sections {
 /* Matching corner guidance. Labels never intercept map input. */
 .explore-notice {
     z-index: 25;
-    top: max(10px,env(safe-area-inset-top));
-    left: calc(max(10px,env(safe-area-inset-left)) + 52px);
+    top: max(calc(var(--controls-map-top, 0px) + 10px), env(safe-area-inset-top));
+    left: calc(max(calc(var(--controls-map-left, 0px) + 10px), env(safe-area-inset-left)) + 52px);
     right: auto;
     visibility: visible;
 }
@@ -905,12 +939,12 @@ body:not(.route-active) .story-sections {
 .playback-notice {
     top: 0;
     right: 52px;
-    max-width: min(260px, calc(50vw - 68px));
+    max-width: min(260px, max(80px, calc(var(--controls-map-width, 100vw) * .5 - 68px)));
     overflow-wrap: break-word;
 }
 .explore-notice {
-    top: max(10px, env(safe-area-inset-top));
-    left: calc(max(10px, env(safe-area-inset-left)) + 52px);
+    top: max(calc(var(--controls-map-top, 0px) + 10px), env(safe-area-inset-top));
+    left: calc(max(calc(var(--controls-map-left, 0px) + 10px), env(safe-area-inset-left)) + 52px);
     right: auto;
 }
 /* Narrow touch screens (and very narrow desktop windows) need room below the icons. */
@@ -918,11 +952,11 @@ body:not(.route-active) .story-sections {
     .playback-notice {
         top: 52px;
         right: 0;
-        max-width: calc(50vw - 16px);
+        max-width: max(80px, calc(var(--controls-map-width, 100vw) * .5 - 16px));
     }
     .explore-notice {
-        top: calc(max(10px, env(safe-area-inset-top)) + 52px);
-        left: max(10px, env(safe-area-inset-left));
+        top: calc(max(calc(var(--controls-map-top, 0px) + 10px), env(safe-area-inset-top)) + 52px);
+        left: max(calc(var(--controls-map-left, 0px) + 10px), env(safe-area-inset-left));
         right: auto;
     }
 }
@@ -930,6 +964,18 @@ body:not(.route-active) .story-sections {
     #explore-toggle:not([hidden]) + .explore-notice {
         transition: none !important;
     }
+}
+
+/* A narrow portrait map can be centered in a very wide desktop viewport. */
+.map-controls-narrow #playback-status {
+    top: 52px;
+    right: 0;
+    max-width: max(80px, calc(var(--controls-map-width, 100vw) * .5 - 16px));
+}
+.map-controls-narrow .explore-notice {
+    top: calc(max(calc(var(--controls-map-top, 0px) + 10px), env(safe-area-inset-top)) + 52px);
+    left: max(calc(var(--controls-map-left, 0px) + 10px), env(safe-area-inset-left));
+    max-width: max(80px, calc(var(--controls-map-width, 100vw) * .5 - 16px));
 }
 
 /* Native landmark links. Hidden artwork cannot intercept input. */
@@ -971,8 +1017,7 @@ body:not(.route-active) .story-sections {
     content: "";
     flex: 0 0 20px;
     height: 20px;
-    background: url("assets/external-link.svg")
-                center / contain no-repeat;
+    background: url("assets/external-link.svg") center / contain no-repeat;
 }
 @media (hover: hover) and (pointer: fine) {
     .playback-notice.landmark-notice { display: flex; }

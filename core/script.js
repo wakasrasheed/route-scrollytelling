@@ -254,7 +254,17 @@
         const aboutButton = byId("resources-open"), pdf = byId("guide-pdf");
         const pageHeading = resources?.heading || "About this Guide";
         heading.textContent = pageHeading;
-        aboutButton.firstChild.textContent = (resources?.navLabel || pageHeading) + " ";
+        // Underline just the label, not the trailing space or caret. Upgrade older
+        // example HTML gracefully when its label is still a plain text node.
+        let aboutLabel = aboutButton.querySelector(".about-label");
+        if (!aboutLabel) {
+            aboutLabel = document.createElement("span");
+            aboutLabel.className = "about-label";
+            const first = aboutButton.firstChild;
+            if (first?.nodeType === Node.TEXT_NODE) first.replaceWith(aboutLabel);
+            else aboutButton.prepend(aboutLabel);
+        }
+        aboutLabel.textContent = (resources?.navLabel || pageHeading).trim();
         grid.replaceChildren();
         if (!Array.isArray(resources?.cards)) { byId("landing-footer").hidden = true; return; }
         for (const item of resources.cards) {
@@ -508,8 +518,14 @@
         section.setAttribute("aria-labelledby", accessibleHeading.id);
 
         if (route.meeting) {
-            const meetingText = [route.meeting.day, route.meeting.time,
-            textFromHtml(route.meeting.locationHtml)].filter(Boolean).join(". ");
+            const info = route.meeting;
+            // Structured fields are optional; legacy locationHtml still works unchanged.
+            const structured = typeof info.place === "string" && info.place.trim();
+            const locationText = structured
+                ? [info.placeLabel, info.place].filter(Boolean).join(" ")
+                : textFromHtml(info.locationHtml);
+            const meetingText = [info.day, info.time, locationText,
+                structured ? info.detail : ""].filter(Boolean).join(". ");
             if (meetingText) {
                 const description = create("p", "sr-only", section, meetingText);
                 description.id = `${route.id}-meeting-description`;
@@ -578,10 +594,20 @@
             meeting.id = `${route.id}-text`;
             meeting.setAttribute("aria-hidden", "true");
             applyCustomProperties(meeting, route.meeting.layout);
+            const info = route.meeting;
             const content = create("div", "meeting-text-content", meeting);
-            create("div", "meeting-day", content, route.meeting.day || "");
-            create("div", "meeting-time", content, route.meeting.time || "");
-            create("div", "meeting-location", content).innerHTML = route.meeting.locationHtml || "";
+            const structured = typeof info.place === "string" && info.place.trim();
+            if (structured) content.classList.add("is-structured");
+            if (info.day) create("div", "meeting-day", content, info.day);
+            if (info.time) create("div", "meeting-time", content, info.time);
+            if (structured) {
+                const location = create("div", "meeting-place-group", content);
+                if (info.placeLabel) create("div", "meeting-place-label", location, info.placeLabel);
+                create("div", "meeting-place", location, info.place);
+                if (info.detail) create("div", "meeting-detail", location, info.detail);
+            } else if (info.locationHtml) {
+                create("div", "meeting-location", content).innerHTML = info.locationHtml;
+            }
         }
 
         // Each marker or landmark gets its own DOM layer, position and fade settings. Asset
@@ -1023,6 +1049,21 @@
         el.classList.toggle("is-visible", visible); el.inert = !visible;
         el.setAttribute("aria-hidden", String(!visible));
     }
+    // Corner controls follow the visible map, not the width of the browser.
+    // A wide/landscape display or different map aspect ratio can leave margins on
+    // either axis. Recalculate on map switches and actual layout-size changes.
+    function alignMapControls() {
+        const canvas = mapElements.get(currentMap)?.canvas;
+        if (!canvas) return;
+        const frame = stage.getBoundingClientRect();
+        const map = canvas.getBoundingClientRect();
+        if (!map.width || !map.height) return;
+        stage.style.setProperty("--controls-map-left", Math.max(0, map.left - frame.left) + "px");
+        stage.style.setProperty("--controls-map-right", Math.max(0, frame.right - map.right) + "px");
+        stage.style.setProperty("--controls-map-top", Math.max(0, map.top - frame.top) + "px");
+        stage.style.setProperty("--controls-map-width", map.width + "px");
+        stage.classList.toggle("map-controls-narrow", map.width <= 420);
+    }
     // Only the selected canvas is visible. Its legend is shown during route exploration, not on
     // the landing menu.
     function setMap(id, legendVisible) {
@@ -1032,6 +1073,7 @@
             map.canvas.style.opacity = key === id ? "1" : "0";
             if (map.legend) map.legend.style.opacity = key === id && legendVisible ? "1" : "0";
         }
+        alignMapControls();
         return changed;
     }
     // Store the selected route in the URL fragment for direct links and browser history.
@@ -1064,7 +1106,7 @@
         toggle.hidden = false; toggle.setAttribute("aria-expanded", "false");
         const changed = setMap(record.route.mapId, true);
         record.section.hidden = false; document.body.classList.add("route-active");
-        controls.hidden = false; updateControls();
+        controls.hidden = false; alignMapControls(); updateControls();
         if (push) writeHash(record.route.id);
         toggle.focus({ preventScroll: true });
         const background = mapElements.get(record.route.mapId).background;
@@ -1296,6 +1338,7 @@
     // system motion preference.
     window.addEventListener("resize", () => {
         if (active) syncScroll();
+        alignMapControls();
         if (landmarkNoticeAnchor && landmarkNotice.classList.contains("is-visible")) placeLandmarkNotice(landmarkNoticeAnchor);
     });
     window.addEventListener("hashchange", followHash);
@@ -1303,6 +1346,13 @@
     history.scrollRestoration = "manual";
     // Reveal the landing menu only after its map is ready. Failed images still allow navigation.
     setMap(introMapId, false);
+    // Observe the stage and every map's canvas (including image load, scrollbar
+    // changes, browser orientation, and embedded viewport resizing).
+    if (typeof ResizeObserver !== "undefined") {
+        const controlObserver = new ResizeObserver(alignMapControls);
+        controlObserver.observe(stage);
+        for (const { canvas } of mapElements.values()) controlObserver.observe(canvas);
+    }
     const initialMap = mapElements.get(introMapId).background;
     Promise.race([initialMap.decode?.().catch(() => { }) || Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(() => {
         if (generation === 0) followHash();

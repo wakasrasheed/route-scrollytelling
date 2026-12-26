@@ -266,8 +266,8 @@ window.ROUTE_GUIDES_CONFIG = {
           "role": "hangout-landmark",
           "alt": "Riverside Café",
           "position": {
-            "left": "31%",
-            "top": "54%",
+            "left": "38.2%",
+            "top": "51%",
             "width": "7.75%",
             "anchor": "center",
             "zIndex": 6
@@ -402,7 +402,7 @@ window.ROUTE_GUIDES_CONFIG = {
           "role": "hangout-landmark",
           "alt": "Riverside Café",
           "position": {
-            "left": "57.5%",
+            "left": "64.75%",
             "top": "69.25%",
             "width": "7.75%",
             "anchor": "center",

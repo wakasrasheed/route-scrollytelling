@@ -119,7 +119,7 @@ The flat menu uses the route array order. In grouped menus the group order takes
 
 ### `meeting` — meeting details
 
-`day`, `time` and `locationHtml` supply the three visible text lines. Day and time are plain text; location supports trusted local HTML and `<br/>`. `fade` defaults to `{ "start": 0.2, "end": 0.28 }`. `layout` is optional. Omit the entire meeting object if not relevant.
+`day`, `time` and `locationHtml` supply the three visible text lines. Day and time are plain text; location supports trusted local HTML and `<br/>`. Alternatively, set plain-text `place` (meeting place heading), optional `placeLabel` (e.g. "Meet at"), and optional `detail` (street or extra directions). When a nonempty `place` is set, the structured format replaces `locationHtml`; omitted fields are not rendered. Keep the season and time together in `time` (e.g. "Year-round · 9:00 AM"), or provide only a time. The visual schedule and place label use uppercase styling while accessible text retains the configured case. `fade` defaults to `{ "start": 0.2, "end": 0.28 }`. `layout` is optional. Omit the entire meeting object if not relevant.
 
 ### `elements` — markers and landmarks
 
@@ -195,11 +195,12 @@ These values belong in `title.layout` or `meeting.layout` in a route. Names begi
 | Key(s) | What they change |
 | --- | --- |
 | `--meeting-top`, `--meeting-right`, `--meeting-left`, `--meeting-width` | Position and width; use `"auto"` for right if positioning from left instead |
-| `--meeting-align`, `--meeting-color`, `--meeting-location-color`, `--meeting-shadow` | Text alignment (`"right"`, `"left"`, `"center"`), color, optional location-specific color and CSS text shadow (or `"none"`) |
+| `--meeting-align`, `--meeting-color`, `--meeting-location-color`, `--meeting-glow-rgb`, `--meeting-shadow` | Text alignment (`"right"`, `"left"`, `"center"`), color, optional location-specific color, RGB glow color (same strength as route title), and CSS text shadow (or `"none"`) |
 | `--meeting-font`, `--meeting-font-size`, `--meeting-font-weight`, `--meeting-font-style` | General text typography |
 | `--meeting-line-height`, `--meeting-letter-spacing`, `--meeting-white-space` | Text spacing and wrapping |
 | `--meeting-day-font`, `--meeting-day-size`, `--meeting-day-weight`, `--meeting-day-style`, `--meeting-day-decoration`, `--meeting-day-letter-spacing` | Day line typography |
-| `--meeting-time-margin-top`, `--meeting-time-size`, `--meeting-time-weight`, `--meeting-time-style` | Time line spacing and typography |
+| `--meeting-time-margin-top`, `--meeting-time-size`, `--meeting-time-weight`, `--meeting-time-style`, `--meeting-time-letter-spacing`, `--meeting-time-transform` | Time line spacing and typography |
+| `--meeting-place-gap`, `--meeting-place-font`, `--meeting-place-size`, `--meeting-place-weight`, `--meeting-place-label-size`, `--meeting-place-label-letter-spacing`, `--meeting-place-label-transform`, `--meeting-detail-size` | Optional structured place typography and whitespace |
 | `--meeting-location-margin-top`, `--meeting-location-size`, `--meeting-location-weight`, `--meeting-location-style` | Location line spacing and typography |
 
 Leave responsive `clamp(...)` values as copied unless you need to adjust typography. Test all changes on a narrow phone. The engine does not automatically avoid overlaps between labels, routes and legends.

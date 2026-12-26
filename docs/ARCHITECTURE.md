@@ -34,7 +34,7 @@ The shared stylesheet applies throughout this process. The engine builds the DOM
 
 ## 3. Maps, scenes and coordinates
 
-Each map has a `.map-canvas`, a background image and an optional legend. CSS fits the canvas inside the viewport, preserving its configured aspect ratio. Route SVGs must use the same coordinate extent as their background map. Alignment belongs in the source artwork, not in arbitrary path offsets.
+Each map has a `.map-canvas`, a background image and an optional legend. CSS fits the canvas inside the viewport, preserving its configured aspect ratio. Route SVGs must use the same coordinate extent as their background map. Alignment belongs in the source artwork, not in arbitrary path offsets. The shared Explore and playback controls use the active canvas bounds relative to the stage; map changes, viewport resizing and ResizeObserver updates maintain their position. Their notices are limited to the available map width, moving below the buttons when the map is narrow.
 
 Each route has a visual `.route-scene` on its map and a separate scroll section containing accessible descriptions. Its title, meeting details, SVG and landmark layers belong to that scene. Routes may reference the same asset or map, but they never share mutable placement or animation state.
 

@@ -202,21 +202,26 @@ window.ROUTE_GUIDES_CONFIG = {
       },
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
-        "day": "SATURDAYS",
+        "day": "Saturdays",
         "time": "Year-round · 9:00 AM",
-        "locationHtml": "Meet at the Eastbank<br/>\n                                Esplanade (the end of<br/>\n                                SE Salmon Street)",
+        "placeLabel": "Meet at",
+        "place": "Eastbank Esplanade",
+        "detail": "End of SE Salmon Street",
         "layout": {
           "--meeting-top": "57%",
-          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
-          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-width": "43%",
+          "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
+          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
-          "--meeting-location-color": "#46534C",
-          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
-          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-glow-rgb": "36, 52, 44",
+          "--meeting-day-letter-spacing": "normal",
           "--meeting-day-decoration": "none",
           "--meeting-time-style": "normal",
           "--meeting-time-weight": "500",
-          "--meeting-line-height": "1.15"
+          "--meeting-line-height": "1.12",
+          "--meeting-time-letter-spacing": "0.06em",
+          "--meeting-place-label-letter-spacing": "0.10em"
         },
         "fade": {
           "start": 0.2,
@@ -327,9 +332,9 @@ window.ROUTE_GUIDES_CONFIG = {
           "role": "hangout-landmark",
           "alt": "Water Avenue, Portland",
           "position": {
-            "left": "68%",
-            "top": "48.4%",
-            "width": "24%",
+            "left": "66%",
+            "top": "48.7%",
+            "width": "28%",
             "anchor": "center"
           },
           "fade": {
@@ -370,21 +375,26 @@ window.ROUTE_GUIDES_CONFIG = {
       },
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
-        "day": "SATURDAYS",
+        "day": "Saturdays",
         "time": "Year-round · 9:00 AM",
-        "locationHtml": "Meet at the Eastbank<br/>\n                                Esplanade (the end of<br/>\n                                SE Salmon Street)",
+        "placeLabel": "Meet at",
+        "place": "Eastbank Esplanade",
+        "detail": "End of SE Salmon Street",
         "layout": {
           "--meeting-top": "57%",
-          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
-          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-width": "43%",
+          "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
+          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
-          "--meeting-location-color": "#46534C",
-          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
-          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-glow-rgb": "36, 52, 44",
+          "--meeting-day-letter-spacing": "normal",
           "--meeting-day-decoration": "none",
           "--meeting-time-style": "normal",
           "--meeting-time-weight": "500",
-          "--meeting-line-height": "1.15"
+          "--meeting-line-height": "1.12",
+          "--meeting-time-letter-spacing": "0.06em",
+          "--meeting-place-label-letter-spacing": "0.10em"
         },
         "fade": {
           "start": 0.2,
@@ -497,9 +507,9 @@ window.ROUTE_GUIDES_CONFIG = {
           "role": "hangout-landmark",
           "alt": "Water Avenue Coffee",
           "position": {
-            "left": "68%",
-            "top": "48.4%",
-            "width": "24%",
+            "left": "66%",
+            "top": "48.7%",
+            "width": "28%",
             "anchor": "center"
           },
           "fade": {
@@ -540,21 +550,26 @@ window.ROUTE_GUIDES_CONFIG = {
       },
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
-        "day": "SATURDAYS",
+        "day": "Saturdays",
         "time": "Year-round · 9:00 AM",
-        "locationHtml": "Meet at the Eastbank<br/>\n                                Esplanade (the end of<br/>\n                                SE Salmon Street)",
+        "placeLabel": "Meet at",
+        "place": "Eastbank Esplanade",
+        "detail": "End of SE Salmon Street",
         "layout": {
           "--meeting-top": "57%",
-          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
-          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-width": "43%",
+          "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
+          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
-          "--meeting-location-color": "#46534C",
-          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
-          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-glow-rgb": "36, 52, 44",
+          "--meeting-day-letter-spacing": "normal",
           "--meeting-day-decoration": "none",
           "--meeting-time-style": "normal",
           "--meeting-time-weight": "500",
-          "--meeting-line-height": "1.15"
+          "--meeting-line-height": "1.12",
+          "--meeting-time-letter-spacing": "0.06em",
+          "--meeting-place-label-letter-spacing": "0.10em"
         },
         "fade": {
           "start": 0.2,
@@ -665,9 +680,9 @@ window.ROUTE_GUIDES_CONFIG = {
           "role": "hangout-landmark",
           "alt": "Water Avenue Coffee",
           "position": {
-            "left": "68%",
-            "top": "48.4%",
-            "width": "24%",
+            "left": "66%",
+            "top": "48.7%",
+            "width": "28%",
             "anchor": "center"
           },
           "fade": {
@@ -708,21 +723,26 @@ window.ROUTE_GUIDES_CONFIG = {
       },
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
-        "day": "SATURDAYS",
+        "day": "Saturdays",
         "time": "Year-round · 9:00 AM",
-        "locationHtml": "Meet at the Eastbank<br/>\n                                Esplanade (the end of<br/>\n                                SE Salmon Street)",
+        "placeLabel": "Meet at",
+        "place": "Eastbank Esplanade",
+        "detail": "End of SE Salmon Street",
         "layout": {
           "--meeting-top": "57%",
-          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
-          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-width": "43%",
+          "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
+          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
-          "--meeting-location-color": "#46534C",
-          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
-          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-glow-rgb": "36, 52, 44",
+          "--meeting-day-letter-spacing": "normal",
           "--meeting-day-decoration": "none",
           "--meeting-time-style": "normal",
           "--meeting-time-weight": "500",
-          "--meeting-line-height": "1.15"
+          "--meeting-line-height": "1.12",
+          "--meeting-time-letter-spacing": "0.06em",
+          "--meeting-place-label-letter-spacing": "0.10em"
         },
         "fade": {
           "start": 0.2,
@@ -835,9 +855,9 @@ window.ROUTE_GUIDES_CONFIG = {
           "role": "hangout-landmark",
           "alt": "Water Avenue Coffee",
           "position": {
-            "left": "68%",
-            "top": "48.4%",
-            "width": "24%",
+            "left": "66%",
+            "top": "48.7%",
+            "width": "28%",
             "anchor": "center"
           },
           "fade": {
@@ -881,21 +901,26 @@ window.ROUTE_GUIDES_CONFIG = {
       },
       // Meeting information; time also supplies the compact menu schedule.
       "meeting": {
-        "day": "TUESDAYS",
+        "day": "Tuesdays",
         "time": "Fall to Spring · 6:00 PM",
-        "locationHtml": "Meet at the Battleship<br/>\n                                Oregon Memorial (the end<br/>\n                                of SW Pine Street)",
+        "placeLabel": "Meet at",
+        "place": "Battleship Oregon Memorial",
+        "detail": "End of SW Pine Street",
         "layout": {
           "--meeting-top": "57%",
-          "--meeting-font-size": "clamp(0.55rem, calc(11.8 * var(--map-unit)), 0.85rem)",
-          "--meeting-day-size": "clamp(0.66rem, calc(16 * var(--map-unit)), 1.1rem)",
+          "--meeting-width": "43%",
+          "--meeting-font-size": "clamp(0.625rem, calc(13 * var(--map-unit)), 0.92rem)",
+          "--meeting-day-size": "clamp(0.78rem, calc(20 * var(--map-unit)), 1.375rem)",
+          "--meeting-place-size": "clamp(0.7rem, calc(17 * var(--map-unit)), 1.2rem)",
           "--meeting-color": "#24342C",
-          "--meeting-location-color": "#46534C",
-          "--meeting-shadow": "0 0 4px rgba(36, 52, 44, 0.22), 0 0 10px rgba(36, 52, 44, 0.15), 0 0 18px rgba(36, 52, 44, 0.08), 0 0 3px rgba(255, 253, 245, 0.85)",
-          "--meeting-day-letter-spacing": "0.07em",
+          "--meeting-glow-rgb": "36, 52, 44",
+          "--meeting-day-letter-spacing": "normal",
           "--meeting-day-decoration": "none",
           "--meeting-time-style": "normal",
           "--meeting-time-weight": "500",
-          "--meeting-line-height": "1.15"
+          "--meeting-line-height": "1.12",
+          "--meeting-time-letter-spacing": "0.06em",
+          "--meeting-place-label-letter-spacing": "0.10em"
         },
         "fade": {
           "start": 0.2,
@@ -934,8 +959,8 @@ window.ROUTE_GUIDES_CONFIG = {
           "alt": "Tuesday starting point",
           "entrance": "bounce",
           "position": {
-            "left": "31.2%",
-            "top": "32.5%",
+            "left": "29.3%",
+            "top": "35.1%",
             "width": "5.5%",
             "anchor": "bottom-center",
             "zIndex": 8
