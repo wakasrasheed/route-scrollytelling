@@ -8,7 +8,7 @@ Use a map you created yourself, or one whose terms allow your intended display a
 
 Use a PNG or SVG for the first attempt. Choose the final crop and orientation before preparing routes. Leave quiet space for the title, meeting details and legend. The map is shown in full with its original aspect ratio; it is not cropped to fill the screen.
 
-For a PNG, record its pixel width and height (for example, from image properties). For an SVG, use a viewBox starting at `0 0` and set its width and height to match that coordinate system. Riverside is 800 × 800; Woodland is 1000 × 750. A portrait map is often easier to read on a phone, but other aspect ratios are supported.
+For a PNG, record its pixel width and height (for example, from image properties). For an SVG, use a viewBox starting at `0 0` and set its width and height to match that coordinate system. Riverside is 800 × 800; Woodland is 1000 × 750. The Portland example uses a 1322 × 2312 SVG on a 661 × 1156 route canvas. Both dimensions are scaled by the same factor, so the map and routes keep the same proportions. When changing the map, compare the route overlays against known landmarks. Matching proportions alone cannot guarantee alignment.
 
 Save it in a folder such as `assets/maps/my-map/background.png`. In `maps`, set `image`, `width`, `height` and a positive `designWidth` (start with 520 as in Riverside). `designWidth` is a reference for sizing overlay text and icons, not the actual map width.
 

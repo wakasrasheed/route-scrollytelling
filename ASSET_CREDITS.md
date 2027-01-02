@@ -12,7 +12,7 @@ The following inventory describes the Portland showcase included in the project.
 
 | Asset path | Source / acknowledgment | Redistribution status |
 | --- | --- | --- |
-| `assets/maps/portland-central/background.png` | Google Maps imagery, styled using Snazzy Maps | Google Maps imagery customized using Snazzy Maps, with additional annotations and layout adjustments by Waqas Rasheed. The underlying map imagery remains subject to Google's applicable terms of use and is excluded from the project's MIT License. Public redistribution permission has not been independently established. |
+| `assets/maps/portland-central/background.svg` | Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Custom styling and labels for Portland Frontrunners. | The underlying data is available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The rendered map is outside the software MIT license. Preserve the map credit and license link. |
 | `assets/site/pfr-logo.png` | Portland Frontrunners branding | Portland Frontrunners logo, included with permission as part of the Portland Frontrunners route guide. Excluded from the project's MIT License. |
 | `assets/landmarks/water-ave-coffee.png` | Water Avenue Coffee logo | Used with permission for website display and distribution as part of the public GitHub repository. The logo remains the property of its respective owner and is excluded from the project's MIT License. |
 | `assets/landmarks/pine-street-market.png` | Pine Street Market logo | Used with permission for website display and distribution as part of the public GitHub repository. The logo remains the property of its respective owner and is excluded from the project's MIT License.|
@@ -28,13 +28,13 @@ The following inventory describes the Portland showcase included in the project.
 | `assets/routes/saturday-2-5-mile-steel/path.svg` | Same route-tracing workflow | Same status. |
 | `assets/routes/saturday-2-5-mile-tilikum/path.svg` | Same route-tracing workflow | Same status. |
 | `assets/routes/tuesday-4-mile/path.svg` | Same route-tracing workflow | Same status. |
-| `resources/portland-frontrunners-route-guide.pdf` | Portland Frontrunners route guide | Separate from the code license. The maintainer reports Portland Frontrunners board approval of the current PDF. Rights to any embedded third-party material have not been independently established. |
+| `resources/portland-frontrunners-route-guide.pdf` | Portland Frontrunners route guide. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). | The PDF is outside the software MIT license. Keep the printed map credit and copyright URL intact. Other artwork and branding retain their separate terms. |
 
 ### Provider and community acknowledgments
 
 - Portland Frontrunners — running community and showcase identity.
-- Google Maps — background map imagery. [Google Maps](https://maps.google.com/).
-- Snazzy Maps — map styling. [Snazzy Maps](https://snazzymaps.com/).
+- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) provided the geographic data for the SVG and PDF maps. The Portland extract came from [BBBike](https://extract.bbbike.org/).
+- The Google Maps links on meeting and gathering markers open individual locations. The guide uses its own static SVG background and loads no external map tiles.
 - Water Avenue Coffee and Pine Street Market — local post-run gathering places and respective branding.
 - Apple Fitness — creator's workout route reference; no underlying map artwork is intended to be included in the route SVGs.
 - AI-assisted artwork — selected bridge, landmark and marker illustrations were generated or developed with AI assistance.
@@ -69,4 +69,4 @@ The fictional example contains original schematic SVG artwork prepared for this 
 - Do not redistribute Portland-specific assets with unresolved permissions. Where appropriate, replace or omit them, and document any limitations of the resulting example.
 - In your own implementation, omit or replace assets for which you do not have the necessary rights. Git ignore rules are not a security boundary and do not remove previously tracked files or history.
 
-This inventory is a working record for the initial release and should be updated as permissions and asset-specific licenses are confirmed.
+Update this inventory when assets, permissions or licenses change.

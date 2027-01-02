@@ -16,7 +16,7 @@ Explore two working implementations of Route Scrollytelling, both publicly hoste
 
 The project originated as a route guide for the Portland Frontrunners running community in Portland, Oregon. Its first implementation presents five running routes, animated paths, bridge illustrations, meeting points, post-run gathering places, a map legend and downloadable route information.
 
-The Portland implementation is the real-world showcase; Route Scrollytelling is the reusable framework behind it. Portland-specific assets are subject to separate rights and limitations described in [ASSET_CREDITS.md](ASSET_CREDITS.md).
+The interactive guide and downloadable PDF use map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Portland-specific assets are subject to separate rights and limitations described in [ASSET_CREDITS.md](ASSET_CREDITS.md).
 
 ### Riverside Running Club — starter example
 
@@ -130,7 +130,7 @@ The MIT License does **not** grant rights to third-party maps, logos, trademarks
 
 ## Project status
 
-The initial public release is v1.0.0. The live examples linked above use the version currently deployed on GitHub Pages. Before publishing an update, run the [local release checklist](docs/LOCAL-TESTING.md) on both examples. The open-source framework is independent of the official Portland Frontrunners website. See [GitHub Releases](https://github.com/wakasrasheed/route-scrollytelling/releases) for versioned releases.
+The v1.1.2 update brings the OpenStreetMap background and revised PDF to the Portland example. The live examples linked above use the version currently deployed on GitHub Pages. Before publishing an update, run the [local release checklist](docs/LOCAL-TESTING.md) on both examples. The open-source framework is independent of the official Portland Frontrunners website. See [GitHub Releases](https://github.com/wakasrasheed/route-scrollytelling/releases) for versioned releases.
 
 ## Acknowledgments
 

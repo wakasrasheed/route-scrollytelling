@@ -23,6 +23,7 @@ Open the repository root in VS Code and launch `examples/generic-demo/index.html
 ## Example-specific checks
 
 - Portland: all five routes, directions, meeting details, markers, legend and PDF download are correct.
+- [ ] Check the Portland map credit on the menu, in About this Guide and during playback. Open the credit link from the menu and About panel. Download the PDF and verify that the printed copyright URL is legible and clickable.
 - Riverside: Wednesday/Sunday share Riverside; Friday uses Woodland Park; selecting Friday and returning to Explore crossfades correctly. Test repeated selections and reverse scrolling. No PDF link should appear.
 
 ## Release checks

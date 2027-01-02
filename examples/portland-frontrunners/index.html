@@ -7,12 +7,25 @@
     <title>Portland Frontrunners Route Guides</title>
     <!-- Shared stylesheet. Keep this relative path if the example remains two directories below the project root. -->
     <link rel="stylesheet" href="../../core/style.css">
-    <!-- Portland-specific manual scroll length override; automatic playback duration is independent. -->
+    <!-- Portland-specific scroll length and map attribution. -->
     <style>
     :root {
         --route-scroll-length: 300vh;
     }
-</style>
+
+    /* The landing overlay dims the map's own credit. Show a readable link
+       here until the expanded About panel displays the full attribution. */
+    .map-credit {
+        display: inline-block;
+        padding: 6px;
+        font: 12px/1.5 var(--font-ui);
+        color: #344e42;
+        text-underline-offset: 2px;
+    }
+    #about-content.is-open + .map-credit {
+        display: none;
+    }
+    </style>
 </head>
 <body>
     <!-- Keyboard shortcut to the route menu heading; visible when focused. -->
@@ -46,6 +59,7 @@
                         <h2 id="resources-heading" class="sr-only">About this Guide</h2>
                         <div class="resources-grid" id="resources-grid"></div></div>
                     </div>
+                    <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors<span class="sr-only"> (opens in a new tab)</span></a>
                 </div>
             </nav>
             <!-- Corner Explore button: returns to the landing menu and resets the selected route. -->

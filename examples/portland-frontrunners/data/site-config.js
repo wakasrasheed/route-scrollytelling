@@ -39,11 +39,22 @@ window.ROUTE_GUIDES_CONFIG = {
         {
           "heading": "About this Guide",
           "paragraphs": [
-            "Powered by the open-source Route Scrollytelling framework. Special thanks to Portland Frontrunners, Water Avenue Coffee and Pine Street Market for permission to use their logos. Map imagery by Google Maps, styled with Snazzy Maps."
+            "Powered by the open-source Route Scrollytelling framework. Special thanks to Portland Frontrunners, Water Avenue Coffee and Pine Street Market for permission to use their logos."
           ],
           "link": {
             "label": "Route Scrollytelling",
             "href": "https://github.com/wakasrasheed/route-scrollytelling",
+            "newTab": true
+          }
+        },
+        {
+          "heading": "Map credits",
+          "paragraphs": [
+            "Map data © OpenStreetMap contributors, available under the Open Database License (ODbL). Map styling and labels customized for Portland Frontrunners."
+          ],
+          "link": {
+            "label": "OpenStreetMap contributors",
+            "href": "https://www.openstreetmap.org/copyright",
             "newTab": true
           }
         }
@@ -54,7 +65,8 @@ window.ROUTE_GUIDES_CONFIG = {
   "maps": [
     {
       "id": "portland-central",
-      "image": "assets/maps/portland-central/background.png",
+      "image": "assets/maps/portland-central/background.svg",
+      // The SVG is twice this size. Keep the existing route canvas for all five paths.
       "width": 661,
       "height": 1156,
       // Overlay sizing reference, not the SVG coordinate width. Start with 520 for a new map.
